@@ -42,10 +42,10 @@ flowchart TB
     A <--> G["Google IdP"]
     A --> T["Tunnel replicant-launch"]
     T --> F["cloudflared en Nexus"]
-    F --> L["Launch, Docs y CiclosBTC"]
+    F --> L["Launch, Docs, Hub y CiclosBTC"]
     F --> S["Salones, Pádel, Red y Backups"]
     F --> E["Cartera, CryptoWallet y Moon Capital"]
-    F --> W["RELATICK-CLAUDE"]
+    F --> W["RELATICK-CLAUDE, Mailpit y Soporte SH"]
 ```
 
 El orden lógico es **HTTPS/DNS → Access → Google IdP → política Access → Tunnel → origen Nexus**. El Tunnel transporta tráfico; **no autentica usuarios**.
@@ -62,12 +62,15 @@ Cada hostname protegido aplica su política Access. CiclosBTC en Nexus usa una r
 | Cartera Estratégica | `cartera.thereplicantlab.com` | `http://192.168.18.220:8085` |
 | CryptoWallet producción | `cryptowallet.thereplicantlab.com` | `http://127.0.0.1:8516` |
 | CryptoWallet previa | `cryptowallet-preview.thereplicantlab.com` | `http://127.0.0.1:8517` |
-| Backups Lab | `backups.thereplicantlab.com` | Nexus, puerto `8087` |
+| Backups Lab | `backups.thereplicantlab.com` | `http://192.168.18.220:8087` |
 | Moon Capital | `mooncapital.thereplicantlab.com` | `http://127.0.0.1:8766` · proxy Nginx |
-| RELATICK-CLAUDE · demo | `relatick.thereplicantlab.com` | Nexus, puerto `8088` |
+| RELATICK-CLAUDE · demo | `relatick.thereplicantlab.com` | `http://192.168.18.220:8088` |
+| Mailpit · correo de pruebas | `mailpit.thereplicantlab.com` | `http://192.168.18.220:8089` |
+| Soporte SH · réplica Relatick | `soportesh.thereplicantlab.com` | `http://127.0.0.1:8190` |
+| Business Hub privado | `hub.thereplicantlab.com` | `http://127.0.0.1:8091` |
 | CiclosBTC | `launch.thereplicantlab.com/btc-cycle-lab/` | Ruta bajo el hostname de App Launch |
 
-Los puertos de Backups Lab y RELATICK corresponden a sus servicios en Nexus. El origen exacto se comprueba en el Tunnel. CiclosBTC tiene además [una ruta separada en DigitalOcean](https://app.raulatienza.com/btc-cycle-lab/).
+Los orígenes de la tabla corresponden a las rutas verificadas en el panel del Tunnel el 30/11/2026. El Business Hub usa Google y una política Access individual. El conector valida el token para la audiencia del Hub y el origen escucha en loopback. Las rutas de Mailpit y Soporte SH se registran como parte del inventario de infraestructura. CiclosBTC tiene además [una ruta separada en DigitalOcean](https://app.raulatienza.com/btc-cycle-lab/).
 
 ## LAN y host físico
 
@@ -131,7 +134,7 @@ Docker es el patrón preferido para servicios internos de Nexus cuando encaja, n
 
 ## Estado actual de seguridad externa
 
-**Inventario documentado:** el Tunnel incluye los hostnames iniciales, CryptoWallet, Backups Lab, Moon Capital y la demo RELATICK-CLAUDE. Google autentica según la política de cada hostname. Cartera, CryptoWallet, Moon Capital y RELATICK aplican controles propios dentro de la aplicación.
+**Inventario documentado:** el Tunnel incluye los hostnames iniciales, CryptoWallet, Backups Lab, Moon Capital, la demo RELATICK-CLAUDE, Mailpit, Soporte SH y el Business Hub. Google autentica según la política de cada hostname. Cartera, CryptoWallet, Moon Capital y RELATICK aplican controles propios dentro de la aplicación.
 
 **Pendiente operativo general:** validar desde móvil cada aplicación protegida y añadir monitorización/alertas del Tunnel.
 

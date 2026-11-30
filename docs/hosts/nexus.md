@@ -55,12 +55,18 @@ Además de los servicios de la tabla, CiclosBTC ejecuta `ciclosbtc:1.1.0-25aca09
 | `8085/tcp` | Cartera Estratégica · Streamlit | LAN |
 | `8087/tcp` | Backups Lab | LAN y acceso exterior por Tunnel |
 | `8088/tcp` | RELATICK-CLAUDE · demo congelada | LAN, loopback y acceso exterior por Tunnel |
-| `8089/tcp` | RELATICK · Mailpit | LAN y loopback |
+| `8089/tcp` | RELATICK · Mailpit | LAN, loopback y Tunnel |
+| `8091/tcp` | Business Hub privado | Loopback y Tunnel con validación Access |
+| `8190/tcp` | Soporte SH · réplica Relatick | Loopback y Tunnel |
 | `8516/tcp` | CryptoWallet · producción privada | localhost; Tunnel |
 | `8517/tcp` | CryptoWallet · previa independiente | localhost; Tunnel |
 | `8765/tcp` | Moon Capital · backend | localhost |
 | `8766/tcp` | Moon Capital · proxy Nginx | localhost; Tunnel |
 | `53` | systemd-resolved | localhost |
+
+## Business Hub privado
+
+El [Business Hub](https://hub.thereplicantlab.com/) se sirve en Nexus desde `/opt/apps/replicant-lab-business-hub` mediante Nginx y Compose. La publicación del 30/11/2026 contiene la revisión `1f105c7` de [replicant-lab-business](https://github.com/ratienza/replicant-lab-business). Access autoriza al propietario con Google. El servicio escucha en `127.0.0.1:8091` y el túnel valida el token. La entrada anónima redirige a Access y el inventario se comprobó tras autenticación.
 
 ## RELATICK-CLAUDE · Demo congelada
 
