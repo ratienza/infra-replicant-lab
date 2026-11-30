@@ -100,22 +100,24 @@ Descubre e inventaría dispositivos de la red local. Ayuda a revisar direccionam
 <article class="app-card" markdown>
 ## Cartera Estratégica
 <p class="app-type">Análisis financiero</p>
-Gestiona y analiza una cartera personal de inversión. La release v2.1.0 añade P&G realizadas, filtros reconciliados y navegación móvil; se publica de forma privada mediante Cloudflare Access, Google OIDC interno y PIN de seis cifras. SQLite permanece privada en Nexus y la API oficial de Indexa alimenta exclusivamente su cuenta y sus diez fondos.
+Gestiona y analiza una cartera personal de inversión. La v2.2.1 incorpora P&G realizadas, análisis por activo y navegación móvil; se publica de forma privada mediante Cloudflare Access, Google OIDC interno y PIN de seis cifras. SQLite permanece privada en Nexus y la API oficial de Indexa alimenta exclusivamente su cuenta y sus diez fondos.
 
-<dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>Python, Streamlit, SQLite</dd><dt>Repositorio</dt><dd><code>ratienza/cartera-estrategica</code></dd><dt>Deploy</dt><dd>Docker Compose</dd><dt>Runtime</dt><dd>Nexus · <code>8085</code></dd><dt>Estado</dt><dd>v2.1.0 productiva · <code>f520216</code></dd><dt>URL pública</dt><dd><a href="https://cartera.thereplicantlab.com/">Cartera protegida</a></dd></dl>
+<dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>Python, Streamlit, SQLite</dd><dt>Repositorio</dt><dd><code>ratienza/cartera-estrategica</code></dd><dt>Deploy</dt><dd>Docker Compose</dd><dt>Runtime</dt><dd>Nexus · <code>8085</code></dd><dt>Estado</dt><dd>v2.2.1 · acceso común TRL</dd><dt>URL pública</dt><dd><a href="https://cartera.thereplicantlab.com/">Cartera protegida</a></dd></dl>
 
 <p class="app-accesses"><a href="../downloads/apps/cartera-estrategica.html">Ficha técnica</a> · <a href="https://cartera.thereplicantlab.com/">Acceso protegido</a> · <a href="http://192.168.18.220:8085/">Nexus LAN</a> · <a href="http://192.168.18.220/">App Launch</a></p>
 </article>
 
 <article class="app-card" markdown>
 ## CryptoWallet
-<p class="app-type">Cartera cripto privada · V1.7.7 desplegada</p>
-Seguimiento y liquidez con FIFO. El botón único de Bit2Me detecta abonos bancarios EUR, concilia el traspaso Wallet→Pro sin duplicados y muestra compras USDC/EUR y BTC/USDC con sus comisiones reales. La valoración en USD conserva la fuente histórica del par; toda operación requiere revisión/confirmación. Privacidad, Google, PIN y backups activos.</dt><dd>Codex</dd>
+<p class="app-type">Cartera cripto privada · V1.7.8 desplegada</p>
+Seguimiento y liquidez con FIFO. El botón único de Bit2Me detecta abonos bancarios EUR, concilia el traspaso Wallet→Pro sin duplicados y muestra compras USDC/EUR y BTC/USDC con sus comisiones reales. La valoración en USD conserva la fuente histórica del par; toda operación requiere revisión/confirmación. Privacidad, Google, PIN y backups activos.
+
+<dl><dt>Herramienta</dt><dd>Codex</dd>
 <dt>Stack</dt><dd>Python · Streamlit · SQLite</dd>
 <dt>Repositorio</dt><dd><code>ratienza/cryptowallet</code> · privado</dd>
 <dt>Deploy</dt><dd>Docker Compose</dd>
 <dt>Runtime</dt><dd>Nexus · producción privada</dd>
-<dt>Estado</dt><dd>V1.7.7 productiva · previa independiente</dd>
+<dt>Estado</dt><dd>V1.7.8 productiva · previa independiente</dd>
 <dt>URL pública</dt><dd>Cloudflare Access</dd>
 </dl>
 <p class="app-accesses"><a href="../downloads/apps/cryptowallet.html">Ficha técnica</a> · <a href="https://cryptowallet.thereplicantlab.com/" target="_blank" rel="noopener">Entrar</a> · <a href="cryptowallet/">Documentación</a></p>
@@ -135,8 +137,8 @@ Documenta infraestructura, despliegue y operación del laboratorio. Genera un si
 <article class="app-card" markdown>
 ## Backups Lab
 <p class="app-type">Copias y recuperación aislada</p>
-v1.1.3 publicada y verificada técnicamente: contratos separados de captura/recuperación, bloqueo aislado por aplicación y estados visibles. CryptoWallet/Control Red revalidados por Drive; seis horarios ON, tres OFF y retención 7/4/12/3 ON preservados. Facility detenida/alcance parcial, previews excluidas. Sustitución de originales diferida expresamente a V2.0.
-<dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>React,FastAPI,SQLite,rclone</dd><dt>Repositorio</dt><dd><code>ratienza/backups-lab</code></dd><dt>Runtime</dt><dd>Nexus ·8087</dd><dt>Estado</dt><dd>v1.1.3 · publicada y verificada</dd><dt>Acceso</dt><dd>Cloudflare Access y operaciones privadas</dd></dl>
+Copias y recuperación aislada con contratos versionados. Descubrimiento y alta auditada, con nuevos horarios desactivados por defecto. La ficha distingue detección, alta y cobertura de copia efectiva.
+<dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>React,FastAPI,SQLite,rclone</dd><dt>Repositorio</dt><dd><code>ratienza/backups-lab</code></dd><dt>Runtime</dt><dd>Nexus ·8087</dd><dt>Estado</dt><dd>Operativo · Nexus</dd><dt>Acceso</dt><dd>Cloudflare Access y operaciones privadas</dd></dl>
 <p class="app-accesses"><a href="../downloads/apps/backups-lab.html">Ficha técnica</a> · <a href="https://backups.thereplicantlab.com/">HTTPS</a> · <a href="http://192.168.18.220:8087/">LAN</a> · <a href="backups-lab/">Manual</a></p>
 </article>
 
@@ -148,20 +150,29 @@ Sitio público en DigitalOcean/Nginx y sistema comercial con Cloudflare Worker, 
 <p class="app-accesses"><a href="../downloads/apps/web-corporativa-trl.html">Ficha técnica</a> · <a href="https://thereplicantlab.com/">Web pública</a> · <a href="web-corporativa-trl/">Documentación y fuentes privadas</a></p>
 </article>
 <article class="app-card" markdown>
-## RELATICK
-<p class="app-type">Soporte IT · entorno de pruebas</p>
-Portal de incidencias, kanban de técnicos y supervisión por zonas, con configuración de sedes, servicios y permisos.
+## RELATICK-CLAUDE
+<p class="app-type">Plataforma de soporte · Demo congelada</p>
+Portal de incidencias, kanban, supervisión, estadísticas e informes con configuración por organización, sede y departamento. Demo Nexus: `demo-v1.0-beta` (`1add8a6`).
 
 <dl><dt>Herramienta</dt><dd>Claude Code</dd><dt>Stack</dt><dd>TypeScript, Next.js, React, Prisma, PostgreSQL</dd><dt>Deploy</dt><dd>Docker Compose</dd><dt>Runtime</dt><dd>Nexus · Cloudflare Access</dd><dt>Correo de pruebas</dt><dd>Mailpit persistente</dd></dl>
 
 <p class="app-accesses"><a href="../downloads/apps/relatick.html">Ficha técnica</a> · <a href="../downloads/apps/relatick.pdf">Ficha PDF</a> · <a href="relatick/">Documentación</a> · <a href="relatick-operacion/">Manuales y operación</a> · <a href="https://relatick.thereplicantlab.com/">Entrar</a></p>
 </article>
+<article class="app-card" markdown>
+## Moon Capital
+<p class="app-type">Preventas y nodos · Acceso privado</p>
+Seguimiento y conciliación de inversiones en preventas y nodos. FastAPI, SQLite y React. La ficha documenta fuentes, renovación de precios y verificación de las copias. Nexus sirve v1.1.0 con Cloudflare Access y credencial de aplicación.
+
+<p class="app-accesses"><a href="../downloads/apps/moon-capital.html">Ficha técnica</a> · <a href="moon-capital/">Documentación</a> · <a href="https://mooncapital.thereplicantlab.com/">Entrar</a></p>
+</article>
+
+<article class="app-card" markdown>
+## CiclosBTC
+<p class="app-type">Análisis de Bitcoin · Nexus y DigitalOcean</p>
+Reloj, escenarios, hitos, patrones y estacionalidad de BTC/USD. El panel distingue los cierres diarios del precio intradía y permite comparar hipótesis. La versión 1.1.0 figura bajo la ruta de Launch en Nexus y bajo el portal de DigitalOcean.
+
+<p class="app-accesses"><a href="../downloads/apps/btc-cycle-lab.html">Ficha técnica</a> · <a href="btc-cycle-lab/">Documentación</a> · <a href="https://launch.thereplicantlab.com/btc-cycle-lab/">Nexus</a> · <a href="https://app.raulatienza.com/btc-cycle-lab/">DigitalOcean</a></p>
+</article>
 </div>
 
 `Checkout ≠ Runtime` y `Tarjeta App Launch ≠ Runtime local`.
-
-Backups Lab **v1.1.3**: nueve aptas con compatibilidad operativa, 0 candidatas pendientes y siete carpetas vinculadas fuera de contadores/copias. Las nuevas pruebas de CryptoWallet/Control Red y la evidencia previa de mecanismos no cambiados permanecen trazadas. [Manual vigente](../aplicaciones/backups-lab.md).
-
-## Moon Capital · Preventas y nodos
-
-Auditoría privada de preventas y nodos. Activa en Nexus con Cloudflare Access y credencial propia. [Ficha de la aplicación](moon-capital.md).

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es" class="app-portable" data-portable="loading" data-source-fingerprint="29cc0c3f93de4bd0b3b138a5bb52915c31fc14af81fa181b9ca079256de3da88">
+<html lang="es" class="app-portable" data-portable="loading" data-source-fingerprint="ec8ce2014be9c013abe0bc4d87e3a8dc3706e70af59e1ad4fc9000b3b4b5d189">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="generator" content="Replicant documentation pipeline 4">
-  <meta name="source-fingerprint" content="sha256:29cc0c3f93de4bd0b3b138a5bb52915c31fc14af81fa181b9ca079256de3da88">
-  <title>RELATICK · Ficha técnica · 29cc0c3f93de</title>
+  <meta name="source-fingerprint" content="sha256:ec8ce2014be9c013abe0bc4d87e3a8dc3706e70af59e1ad4fc9000b3b4b5d189">
+  <title>RELATICK-CLAUDE · Ficha técnica · ec8ce2014be9</title>
   <style>:root {
   color-scheme: light;
   --ink: #172b3a;
@@ -3746,16 +3746,17 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
 <body>
   <header class="cover">
     <p class="eyebrow">REPLICANT LAB · FICHA TÉCNICA DERIVADA DE MKDOCS</p>
-    <h1>RELATICK</h1>
+    <h1>RELATICK-CLAUDE</h1>
     <p class="lead">Arquitectura, despliegue, operación, seguridad y evidencia auditada.</p>
-    <dl class="build-meta"><dt>Fuente</dt><dd>aplicaciones/relatick.md</dd><dt>Versión reproducible</dt><dd>sha256:29cc0c3f93de4bd0b3b138a5bb52915c31fc14af81fa181b9ca079256de3da88</dd></dl>
+    <dl class="build-meta"><dt>Fuente</dt><dd>aplicaciones/relatick.md</dd><dt>Versión reproducible</dt><dd>sha256:ec8ce2014be9c013abe0bc4d87e3a8dc3706e70af59e1ad4fc9000b3b4b5d189</dd></dl>
   </header>
   <main class="portable-main">
     <section class="doc-page is-active" data-source="aplicaciones/relatick.md">
       <p class="source-path">aplicaciones/relatick.md</p>
-      <div class="doc-content"><h1 id="p1-relatick">RELATICK</h1>
-<p>Aplicación web de soporte IT de The Replicant Lab. Centraliza el alta y seguimiento de incidencias, el trabajo de los técnicos por zona y la supervisión del servicio.</p>
-<p><a href="https://relatick.thereplicantlab.com/">Entrar en RELATICK</a> · <a href="https://docs.thereplicantlab.com/aplicaciones/relatick-operacion/">Manuales y operación</a> · <a href="https://docs.thereplicantlab.com/hosts/nexus/">Nexus</a></p>
+      <div class="doc-content"><h1 id="p1-relatick-claude">RELATICK-CLAUDE</h1>
+<p>Plataforma de soporte para organizaciones con varias sedes, departamentos y servicios configurables. Centraliza incidencias, trabajo por zona, supervisión, estadísticas e informes.</p>
+<h2 id="p1-accesos">Accesos</h2>
+<p><a href="https://relatick.thereplicantlab.com/">Entrar en RELATICK</a> · <a href="https://docs.thereplicantlab.com/aplicaciones/relatick-operacion/">Manuales y operación</a> · <a href="https://docs.thereplicantlab.com/downloads/apps/relatick.html">Ficha HTML</a> · <a href="https://docs.thereplicantlab.com/hosts/nexus/">Nexus</a></p>
 <table>
 <thead>
 <tr>
@@ -3766,7 +3767,7 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
 <tbody>
 <tr>
 <td>Desarrollo</td>
-<td>Claude Code</td>
+<td>Claude Code · <a href="https://github.com/ratienza/RELATICK-CLAUDE">ratienza/RELATICK-CLAUDE</a></td>
 </tr>
 <tr>
 <td>Aplicación</td>
@@ -3789,12 +3790,16 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
 <td>SMTP a Mailpit con buzón persistente y acceso local</td>
 </tr>
 <tr>
-<td>Referencia de los manuales</td>
-<td><code>v1.0.0-beta.1</code></td>
+<td>Manuales</td>
+<td>Edición v1.0 BETA, cuatro perfiles</td>
 </tr>
 <tr>
-<td>Referencia del entorno de pruebas</td>
-<td>Despliegue de <code>main</code> documentado en ENC-012</td>
+<td>Demo de Nexus</td>
+<td><code>demo-v1.0-beta</code> · <code>1add8a6</code> · congelada el 28/11/2026</td>
+</tr>
+<tr>
+<td>Desarrollo para SH</td>
+<td><a href="https://github.com/ratienza/RELATICK-SH">Relatick-SH</a> · repositorio y entorno propios</td>
 </tr>
 </tbody>
 </table>
@@ -3836,11 +3841,12 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     S --&gt;|Confirmación| F[Cerrado]
     S --&gt;|Reapertura en plazo| C</pre>
 <p>El diagrama resume el camino habitual. La ficha registra acciones y conversaciones. Los cambios disponibles dependen del estado y los permisos. Si vence el plazo de reapertura, el manual describe la apertura de un nuevo ticket enlazado.</p>
-<h2 id="p1-funciones-posteriores-a-la-beta">Funciones posteriores a la beta</h2>
-<p>El informe de ENC-012 registra códigos <code>XX-nnnn</code>, el buscador <strong>Ir al ticket</strong>, <strong>Ausencias</strong>, <strong>Delegar a supervisor</strong> y <strong>Dirección del servicio</strong> en Nexus. Los capítulos destacados como v1.1 en los manuales beta deben leerse junto con la revisión desplegada y sus permisos.</p></div>
+<h2 id="p1-alcance-de-la-demo-congelada">Alcance de la demo congelada</h2>
+<p>La demo reúne códigos por organización o sede, búsquedas en el portal y el kanban, tablas filtrables, ausencias, delegaciones, encuestas de satisfacción, reaperturas, supervisión y reportes por sede y horario. Los reportes ofrecen CSV y Foto del periodo imprimible según permisos. Mailpit captura el correo de prueba de la Cadena Demo.</p>
+<p><a href="https://github.com/ratienza/RELATICK-CLAUDE/blob/main/docs/encargos/ENC-019b.md">ENC-019b</a> acredita el despliegue. <a href="https://github.com/ratienza/RELATICK-CLAUDE/blob/645ce0822/docs/encargos/ENC-023.md">ENC-023</a> registra la congelación y el traspaso de la línea de producción a Relatick-SH. Los commits posteriores requieren su propio recibo de despliegue. <a href="https://github.com/ratienza/RELATICK-WORK">RELATICK-WORK</a> conserva una línea de desarrollo independiente.</p></div>
     </section>
   </main>
-  <footer class="document-footer">Generado desde la fuente Markdown canónica · sha256:29cc0c3f93de4bd0b3b138a5bb52915c31fc14af81fa181b9ca079256de3da88</footer>
+  <footer class="document-footer">Generado desde la fuente Markdown canónica · sha256:ec8ce2014be9c013abe0bc4d87e3a8dc3706e70af59e1ad4fc9000b3b4b5d189</footer>
 <script>
 mermaid.initialize({
   startOnLoad: false,

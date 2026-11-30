@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es" class="app-portable" data-portable="ready" data-source-fingerprint="29cc0c3f93de4bd0b3b138a5bb52915c31fc14af81fa181b9ca079256de3da88">
+<html lang="es" class="app-portable" data-portable="ready" data-source-fingerprint="ec8ce2014be9c013abe0bc4d87e3a8dc3706e70af59e1ad4fc9000b3b4b5d189">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="generator" content="Replicant documentation pipeline 4">
-  <meta name="source-fingerprint" content="sha256:29cc0c3f93de4bd0b3b138a5bb52915c31fc14af81fa181b9ca079256de3da88">
-  <title>App Launch · Ficha técnica · 29cc0c3f93de</title>
+  <meta name="source-fingerprint" content="sha256:ec8ce2014be9c013abe0bc4d87e3a8dc3706e70af59e1ad4fc9000b3b4b5d189">
+  <title>App Launch · Ficha técnica · ec8ce2014be9</title>
   <style>:root {
   color-scheme: light;
   --ink: #172b3a;
@@ -161,7 +161,7 @@ tr:nth-child(even) td { background: #fafcfd; }
     <p class="eyebrow">REPLICANT LAB · FICHA TÉCNICA DERIVADA DE MKDOCS</p>
     <h1>App Launch</h1>
     <p class="lead">Arquitectura, despliegue, operación, seguridad y evidencia auditada.</p>
-    <dl class="build-meta"><dt>Fuente</dt><dd>aplicaciones/app-launch.md</dd><dt>Versión reproducible</dt><dd>sha256:29cc0c3f93de4bd0b3b138a5bb52915c31fc14af81fa181b9ca079256de3da88</dd></dl>
+    <dl class="build-meta"><dt>Fuente</dt><dd>aplicaciones/app-launch.md</dd><dt>Versión reproducible</dt><dd>sha256:ec8ce2014be9c013abe0bc4d87e3a8dc3706e70af59e1ad4fc9000b3b4b5d189</dd></dl>
   </header>
   <main class="portable-main">
     <section class="doc-page is-active" data-source="aplicaciones/app-launch.md">
@@ -223,7 +223,10 @@ tr:nth-child(even) td { background: #fafcfd; }
 </tbody>
 </table>
 <p>Aquella validación se realizó el <strong>29/08/2026</strong>. GitHub y el checkout local coincidieron entonces en el SHA indicado; ambos catálogos desplegados respondieron <code>200</code>. El SHA de la tabla no representa el estado Nexus actual.</p>
-<h2 id="p1-catalogo-nexus-vigente-04102026">Catálogo Nexus vigente · 04/10/2026</h2>
+<h2 id="p1-catalogos-contraste-del-30112026">Catálogos · contraste del 30/11/2026</h2>
+<p>Nexus sirve 14 tarjetas. Replicant Lab y el panel ErasmusHomes abren la documentación interna. Cartera Estratégica, CryptoWallet, Backups Lab, Moon Capital y RELATICK-CLAUDE abren sus accesos protegidos. CiclosBTC usa <code>/btc-cycle-lab/</code> en Launch. Control de Red, Pádel, Salones, Consumos Cupra, CV y PulaHomes completan el catálogo Nexus.</p>
+<p>El <a href="https://github.com/ratienza/Apps_Lauch/blob/main/catalogs/public.json">catálogo versionado para DigitalOcean</a> incluye Pádel, Consumos, Salones, CV, PulaHomes y CiclosBTC. Se comprobaron las dos rutas de CiclosBTC y la tarjeta RELATICK en el catálogo servido de Nexus. <a href="https://docs.thereplicantlab.com/aplicaciones/">Índice técnico y fichas</a>.</p>
+<h2 id="p1-catalogo-nexus-historico-04102026">Catálogo Nexus histórico · 04/10/2026</h2>
 <p>El <a href="https://github.com/ratienza/Apps_Lauch/pull/19">PR #19</a> de <code>ratienza/Apps_Lauch</code> se integró con CI verde en <code>main@27a1a179158f874dea52a2748f1bcd20c2091c6a</code>. El checkout Nexus coincide con ese SHA; el catálogo servido y su script de verificación respondieron HTTP <code>200</code>. La tarjeta <strong>Cartera Estratégica v2.0.0</strong> abre su hostname protegido; el enlace secundario <strong>Documentación</strong> abre directamente la ficha vigente. Se comprobó el clic en navegador y la URL de destino. La ruta LAN de Cartera <code>:8085</code> sigue disponible por separado. Esta comprobación no revalida el despliegue público de DigitalOcean ni una sesión autenticada de Cloudflare Access.</p>
 <h2 id="p1-arquitectura-y-funcionamiento">Arquitectura y funcionamiento</h2>
 <p><code>index.html</code> carga <code>./apps.json</code> en tiempo de ejecución y crea las tarjetas mediante nodos DOM. Nombre, descripción y acción se asignan con <code>textContent</code>; el manifiesto no se interpreta como HTML.</p>
@@ -233,7 +236,7 @@ tr:nth-child(even) td { background: #fafcfd; }
 /home/raul/app-launch/nginx.conf → /etc/nginx/conf.d/default.conf
 </code></pre></div>
 <p>Usa una red Compose propia, no tiene persistencia funcional y se recupera con <code>restart: unless-stopped</code>.</p>
-<h2 id="p1-catalogos-y-capsulas-comprobados">Catálogos y cápsulas comprobados</h2>
+<h2 id="p1-catalogos-y-capsulas-comprobacion-historica">Catálogos y cápsulas · comprobación histórica</h2>
 <p>El catálogo público contiene Reservas, Consumos Cupra, Multimedia VPalace, CV y PULA. El catálogo Nexus incorpora además la tarjeta <strong>Cartera Estratégica v2.0.0</strong>, que abre el acceso público protegido y enlaza directamente su <a href="https://docs.thereplicantlab.com/aplicaciones/cartera-estrategica/">ficha vigente</a>; la URL LAN de la misma aplicación sigue siendo <code>http://192.168.18.220:8085/</code>. También incluye Replicant Lab, ErasmusHomes · Control del MVP, Control de Red, Reservas, Multimedia VPalace y enlaces externos a Consumos, CV y PULA. En ambos catálogos PULA apunta a <code>https://pula-erasmus-housing-automator.ai.studio/</code>.</p>
 <p>Las tarjetas usan la acción uniforme <strong>Entrar</strong> y cápsulas breves: <code>NEXUS</code>, <code>DIGITAL</code> o <code>REPLICANT</code> indican ubicación; el resto describe tecnologías relevantes, como <code>DOCKER</code>, <code>NGINX</code>, <code>PYTHON</code>, <code>FIREBASE APP HOSTING</code>, <code>CLOUD RUN</code> o <code>POWERSHELL</code>. CV se presenta correctamente como <strong>Firebase App Hosting</strong> sobre Cloud Run. Las cápsulas son informativas, no healthchecks.</p>
 <p><strong>ErasmusHomes · Control del MVP</strong> abre su panel derivado dentro del runtime documental de Replicant Lab. <strong>Control de Red</strong> aparece únicamente en Nexus: <code>Entrar</code> abre su demo Docker read-only mediante <code>red.thereplicantlab.com</code> y el acceso secundario abre la ficha técnica protegida en <code>docs.thereplicantlab.com</code>. El panel operativo y su inventario siguen siendo locales de Replicant/Windows. Un enlace presente en un catálogo no implica que su aplicación se ejecute en el host del launcher.</p>
@@ -277,7 +280,7 @@ tr:nth-child(even) td { background: #fafcfd; }
 <p>Identidad TRL incorporada a main el 30/10 (<code>fa1a225</code>, cambio <code>781882d</code>). Se conservan colores propios de pastillas y favicon. La solicitud de abrir todas las apps en ventana nueva no está acreditada por ese HEAD; no marcarla resuelta. Fuente: <a href="https://github.com/ratienza/Apps_Lauch">README y código</a>.</p></div>
     </section>
   </main>
-  <footer class="document-footer">Generado desde la fuente Markdown canónica · sha256:29cc0c3f93de4bd0b3b138a5bb52915c31fc14af81fa181b9ca079256de3da88</footer>
+  <footer class="document-footer">Generado desde la fuente Markdown canónica · sha256:ec8ce2014be9c013abe0bc4d87e3a8dc3706e70af59e1ad4fc9000b3b4b5d189</footer>
 
 </body>
 </html>

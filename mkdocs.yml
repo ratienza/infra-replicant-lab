@@ -35,12 +35,13 @@ nav:
       - Control de Red: aplicaciones/control-red.md
       - Cartera Estratégica: aplicaciones/cartera-estrategica.md
       - CryptoWallet: aplicaciones/cryptowallet.md
-      - RELATICK: aplicaciones/relatick.md
+      - RELATICK-CLAUDE: aplicaciones/relatick.md
       - RELATICK · Manuales y operación: aplicaciones/relatick-operacion.md
       - Moon Capital: aplicaciones/moon-capital.md
+      - CiclosBTC: aplicaciones/btc-cycle-lab.md
       - Web corporativa TRL: aplicaciones/web-corporativa-trl.md
       - Replicant Lab: aplicaciones/replicant-lab.md
-      - Backups Lab v1.1.3: aplicaciones/backups-lab.md
+      - Backups Lab: aplicaciones/backups-lab.md
   - Gobierno del trabajo:
       - Flujo Work–Codex–Git: gobierno/flujo-work-codex-git.md
       - Instrucciones para Work: gobierno/instrucciones-proyecto-work.md
@@ -56,6 +57,7 @@ nav:
   - Decisiones: decisiones.md
   - Change Log:
       - Índice: cambios/index.md
+      - 30 de noviembre de 2026: cambios/2026-11-30.md
       - 26 de noviembre de 2026: cambios/2026-11-26.md
       - 13 de noviembre de 2026: cambios/2026-11-13.md
       - 9 de noviembre de 2026: cambios/2026-11-09.md

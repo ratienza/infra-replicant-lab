@@ -12,6 +12,10 @@
 | Acceso | `ssh raul@nexus` |
 | Función | Laboratorio Linux, Docker, servicios internos y copias de consulta |
 
+## Aplicaciones observadas · 30/11/2026
+
+Además de los servicios de la tabla, CiclosBTC ejecuta `ciclosbtc:1.1.0-25aca09` y responde por la ruta de Launch. Las previas de Cartera, CryptoWallet y la réplica de Relatick son entornos separados. La réplica de Relatick está ligada a loopback (`8190`); su presencia no cambia la demo protegida (`8088`). [Catálogo completo](../aplicaciones/index.md).
+
 ## Software base
 
 - OpenSSH Server.
@@ -49,17 +53,20 @@
 | `8083/tcp` | Reserva-Pistas-UTP · Nginx | LAN |
 | `8084/tcp` | Control Red · demo Docker read-only | LAN |
 | `8085/tcp` | Cartera Estratégica · Streamlit | LAN |
-| `8088/tcp` | RELATICK · entorno de pruebas | LAN, loopback y acceso exterior por Tunnel |
+| `8087/tcp` | Backups Lab | LAN y acceso exterior por Tunnel |
+| `8088/tcp` | RELATICK-CLAUDE · demo congelada | LAN, loopback y acceso exterior por Tunnel |
 | `8089/tcp` | RELATICK · Mailpit | LAN y loopback |
-| `8516/tcp` | CryptoWallet V1.6.11 · producción privada | localhost; Tunnel |
+| `8516/tcp` | CryptoWallet · producción privada | localhost; Tunnel |
 | `8517/tcp` | CryptoWallet · previa independiente | localhost; Tunnel |
+| `8765/tcp` | Moon Capital · backend | localhost |
+| `8766/tcp` | Moon Capital · proxy Nginx | localhost; Tunnel |
 | `53` | systemd-resolved | localhost |
 
-## RELATICK · Entorno de pruebas
+## RELATICK-CLAUDE · Demo congelada
 
 RELATICK se ejecuta en Nexus mediante Docker Compose. La aplicación se publica por Cloudflare Tunnel con Cloudflare Access. PostgreSQL queda en la red interna de Docker. Los archivos de la aplicación y el buzón de Mailpit tienen volúmenes persistentes.
 
-El informe de ENC-012 del 23/11/2026 registra el despliegue de `main` en `d65dde6`. La etiqueta `v1.0.0-beta.1` identifica la edición de los manuales. [Ficha de RELATICK](../aplicaciones/relatick.md) · [Operación y manuales](../aplicaciones/relatick-operacion.md).
+ENC-019b y ENC-023 documentan la demo congelada en `demo-v1.0-beta` (`1add8a6`) con la Cadena Demo. Relatick-SH tiene su propio repositorio y ciclo de despliegue. [Ficha](../aplicaciones/relatick.md) · [Operación y manuales](../aplicaciones/relatick-operacion.md).
 
 ## Estado observado el 13/08/2026
 
@@ -97,7 +104,7 @@ Esta actualización sustituyó exclusivamente la observación histórica del 13/
 
 ## Cloudflare Tunnel y Access · actualización 06/09/2026
 
-`cloudflared` está instalado, activo y habilitado en Nexus. El Tunnel único `replicant-launch` publica seis servicios mediante hostnames separados: Launch (`:80`), Salones (`:8081`), documentación (`:8082`), Pádel (`:8083`) y Control de Red (`:8084`) y Cartera (`:8085`).
+`cloudflared` está instalado, activo y habilitado en Nexus. El [inventario del Tunnel](../red/cloudflare-tunnel.md#inventario-implantado) recoge los servicios iniciales y los añadidos posteriores.
 
 Google está configurado como IdP de Cloudflare Access. Cada hostname tiene una aplicación y una política Access independientes; el Tunnel transporta tráfico y Access aplica la autorización. El router no expone puertos entrantes para esta arquitectura.
 
