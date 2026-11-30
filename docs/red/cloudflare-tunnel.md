@@ -3,9 +3,9 @@
 Guía canónica de publicación externa de Replicant Lab. Documenta el estado implantado de **Cloudflare Tunnel + Cloudflare Access + Google IdP** para servicios seleccionados de Nexus.
 
 !!! success "Estado vigente"
-    **Inventario documentado:** el Tunnel `replicant-launch` enlaza los seis servicios iniciales, CryptoWallet, Backups Lab, Moon Capital y RELATICK-CLAUDE. CiclosBTC usa una ruta del propio App Launch. Google y las políticas independientes de los seis hostnames iniciales constan en RL-CF-002.
+    **Inventario documentado:** el Tunnel `replicant-launch` enlaza los seis servicios iniciales, CryptoWallet, Backups Lab, Moon Capital, RELATICK-CLAUDE, Mailpit, Soporte SH y el Business Hub. CiclosBTC usa una ruta del propio App Launch. Google y las políticas independientes de los seis hostnames iniciales constan en RL-CF-002.
 
-    **Pendiente operativo:** cotejar las rutas con el Tunnel y las políticas activas, probar el acceso autorizado desde móvil y mantener monitorización y recuperación.
+    **Pendiente operativo:** revisar las políticas activas de las rutas restantes, probar el acceso autorizado desde móvil y mantener monitorización y recuperación.
 
     **No implantado:** Authentik. Se conserva únicamente como posible evolución futura.
 
@@ -24,10 +24,10 @@ flowchart TB
     A <--> G["Google IdP"]
     A --> T["Tunnel replicant-launch"]
     T --> F["cloudflared en Nexus"]
-    F --> L["Launch, Docs y CiclosBTC"]
+    F --> L["Launch, Docs, Hub y CiclosBTC"]
     F --> S["Salones, Pádel, Red y Backups"]
     F --> E["Cartera, CryptoWallet y Moon Capital"]
-    F --> W["RELATICK-CLAUDE"]
+    F --> W["RELATICK-CLAUDE, Mailpit y Soporte SH"]
 ```
 
 ### Regla esencial
@@ -48,12 +48,15 @@ Los servicios protegidos tienen su política Access. Las rutas bajo un mismo hos
 | Cartera Estratégica | `cartera.thereplicantlab.com` | `http://192.168.18.220:8085` |
 | CryptoWallet producción · acceso protegido observado | `cryptowallet.thereplicantlab.com` | `http://127.0.0.1:8516` |
 | CryptoWallet previa · acceso protegido observado | `cryptowallet-preview.thereplicantlab.com` | `http://127.0.0.1:8517` |
-| Backups Lab | `backups.thereplicantlab.com` | Nexus, puerto `8087` |
+| Backups Lab | `backups.thereplicantlab.com` | `http://192.168.18.220:8087` |
 | Moon Capital | `mooncapital.thereplicantlab.com` | `http://127.0.0.1:8766` · proxy Nginx |
-| RELATICK-CLAUDE · demo | `relatick.thereplicantlab.com` | Nexus, puerto `8088` |
+| RELATICK-CLAUDE · demo | `relatick.thereplicantlab.com` | `http://192.168.18.220:8088` |
+| Mailpit · correo de pruebas | `mailpit.thereplicantlab.com` | `http://192.168.18.220:8089` |
+| Soporte SH · réplica Relatick | `soportesh.thereplicantlab.com` | `http://127.0.0.1:8190` |
+| Business Hub privado | `hub.thereplicantlab.com` | `http://127.0.0.1:8091` |
 | CiclosBTC | `launch.thereplicantlab.com/btc-cycle-lab/` | Ruta bajo el hostname de App Launch |
 
-Los puertos de Backups Lab y RELATICK corresponden a sus servicios en Nexus. El origen exacto se comprueba en el Tunnel. CiclosBTC tiene además [una ruta separada en DigitalOcean](https://app.raulatienza.com/btc-cycle-lab/).
+Los orígenes de la tabla corresponden a las rutas verificadas en el panel del Tunnel el 30/11/2026. El Business Hub usa Google y una política Access individual. El conector valida el token para la audiencia del Hub y el origen escucha en loopback. Las rutas de Mailpit y Soporte SH se registran como parte del inventario de infraestructura. CiclosBTC tiene además [una ruta separada en DigitalOcean](https://app.raulatienza.com/btc-cycle-lab/).
 
 Configuración histórica registrada en RL-CF-002 para los seis servicios originales (no certifica por extrapolación los valores actuales de CryptoWallet):
 
