@@ -4,14 +4,14 @@
 
 ## Manuales beta
 
-Los cuatro PDF corresponden a `v1.0.0-beta.1` y se consultan con acceso al repositorio privado de RELATICK. Las capturas de los manuales ilustran los recorridos de esa edición.
+Los cuatro PDF de v1.0 BETA se consultan con acceso al repositorio privado. Los enlaces apuntan a la revisión de la demo congelada.
 
 | Manual | Contenido |
 |---|---|
-| [Usuario](https://github.com/ratienza/RELATICK-CLAUDE/blob/0ce7998bec3a287ca3b336c02fec83bfe88085c2/docs/manuals/Relatick_Manual_Usuario_v1.0-beta.1.pdf) | Entrada, portal, Mis tickets, alta, respuesta, confirmación y reapertura. |
-| [Personal IT](https://github.com/ratienza/RELATICK-CLAUDE/blob/0ce7998bec3a287ca3b336c02fec83bfe88085c2/docs/manuals/Relatick_Manual_Personal_IT_v1.0-beta.1.pdf) | Kanban, ficha, estados, alta en nombre de otra persona, avisos y estadísticas. |
-| [Administrador](https://github.com/ratienza/RELATICK-CLAUDE/blob/0ce7998bec3a287ca3b336c02fec83bfe88085c2/docs/manuals/Relatick_Manual_Administrador_v1.0-beta.1.pdf) | Parametrización, accesos, supervisión, reportes y Foto del periodo. |
-| [Técnico](https://github.com/ratienza/RELATICK-CLAUDE/blob/0ce7998bec3a287ca3b336c02fec83bfe88085c2/docs/manuals/Relatick_Manual_Tecnico_v1.0-beta.1.pdf) | Arquitectura, datos, despliegue, copias y resolución de incidencias operativas. |
+| [Usuario](https://github.com/ratienza/RELATICK-CLAUDE/blob/demo-v1.0-beta/docs/manuals/Relatick_Manual_Usuario_v1.0-BETA.pdf) | Entrada, portal, Mis tickets, alta, respuesta, confirmación y reapertura. |
+| [Personal IT](https://github.com/ratienza/RELATICK-CLAUDE/blob/demo-v1.0-beta/docs/manuals/Relatick_Manual_Personal_IT_v1.0-BETA.pdf) | Kanban, ficha, estados, alta en nombre de otra persona, avisos y estadísticas. |
+| [Administrador](https://github.com/ratienza/RELATICK-CLAUDE/blob/demo-v1.0-beta/docs/manuals/Relatick_Manual_Administrador_v1.0-BETA.pdf) | Parametrización, accesos, supervisión, reportes y Foto del periodo. |
+| [Técnico](https://github.com/ratienza/RELATICK-CLAUDE/blob/demo-v1.0-beta/docs/manuals/Relatick_Manual_Tecnico_v1.0-BETA.pdf) | Arquitectura, datos, despliegue, copias y resolución de incidencias operativas. |
 
 ## Arquitectura en Nexus
 
@@ -34,13 +34,15 @@ flowchart TD
 
 ## Actualizar y verificar
 
-1. Identificar la rama, etiqueta o SHA autorizado. La beta de referencia sigue etiquetada `v1.0.0-beta.1`.
+1. Identificar la revisión autorizada. La demo está congelada en `demo-v1.0-beta`. Cualquier actualización de ese entorno requiere una orden de cambio.
 2. Usar el procedimiento versionado `scripts/deploy-pruebas.sh` desde el proyecto RELATICK. Confirmar la copia de PostgreSQL antes de las migraciones. El script construye desde el contenido del commit, transfiere imágenes y despliega en Nexus.
 3. Revisar la imagen activa y la salud de los contenedores. Validar el acceso exterior y el flujo funcional con cuentas de prueba. Consultar Mailpit desde la red local.
 4. Para una incidencia de despliegue, revisar la copia y la revisión anterior antes de usar el procedimiento de recuperación. Una restauración de base recupera el punto de la copia.
 
 La receta general de Docker del manual técnico sirve como referencia de arquitectura. En Nexus se aplica el procedimiento del repositorio. Mailpit conserva el histórico y sus enlaces dentro de la red local. El correo de producción se configura y valida por separado.
 
-## Diferencias de la versión desplegada
+## Historial de revisiones
 
 El [informe privado ENC-012](https://github.com/ratienza/RELATICK-CLAUDE/blob/main/docs/encargos/ENC-012.md) registra el despliegue desde `main` en `d65dde6`, la migración `20261126000000_ticket_codes` y la validación funcional con cuentas clon. Documenta el alcance de cada comprobación y mantiene la trazabilidad frente a la beta.
+
+[ENC-019b](https://github.com/ratienza/RELATICK-CLAUDE/blob/main/docs/encargos/ENC-019b.md) acredita el despliegue de `1add8a6` el 27/11 y 172 pruebas automatizadas. [ENC-023](https://github.com/ratienza/RELATICK-CLAUDE/blob/645ce0822/docs/encargos/ENC-023.md) registra la congelación de esa revisión para demostraciones en Nexus.

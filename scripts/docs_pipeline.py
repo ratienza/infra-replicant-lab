@@ -43,7 +43,7 @@ MINIMUM_PDF_PAGES = 35
 PIPELINE_VERSION = "4"
 
 APP_PORTABLES = {
-    "backups-lab": ("Backups Lab v1.1.3", "aplicaciones/backups-lab.md"),
+    "backups-lab": ("Backups Lab", "aplicaciones/backups-lab.md"),
     "pula": ("PULA", "aplicaciones/pula.md"),
     "app-launch": ("App Launch", "aplicaciones/app-launch.md"),
     "salones-av": ("Salones AV", "aplicaciones/salones-av.md"),
@@ -57,7 +57,8 @@ APP_PORTABLES = {
     "web-corporativa-trl": ("Web corporativa TRL", "aplicaciones/web-corporativa-trl.md"),
     "replicant-lab": ("Replicant Lab", "aplicaciones/replicant-lab.md"),
     "erasmushomes-control": ("ErasmusHomes · Control del MVP", "aplicaciones/erasmushomes-control.md"),
-    "relatick": ("RELATICK", "aplicaciones/relatick.md"),
+    "relatick": ("RELATICK-CLAUDE", "aplicaciones/relatick.md"),
+    "btc-cycle-lab": ("CiclosBTC", "aplicaciones/btc-cycle-lab.md"),
 }
 
 APP_EXPECTED_MARKERS = {
@@ -75,7 +76,8 @@ APP_EXPECTED_MARKERS = {
     "web-corporativa-trl": ("DigitalOcean", "Worker", "Gmail", "rollback", "Business Hub"),
     "replicant-lab": ("MkDocs", "8082", "rollback"),
     "erasmushomes-control": ("Objetivo diciembre", "SHA ErasmusHomes main", "roadmap.yaml"),
-    "relatick": ("Docker Compose", "Cloudflare Access", "PostgreSQL", "Mailpit"),
+    "relatick": ("Docker Compose", "Cloudflare Access", "PostgreSQL", "Mailpit", "demo-v1.0-beta"),
+    "btc-cycle-lab": ("CiclosBTC", "Nexus", "DigitalOcean", "Kraken"),
 }
 
 MERMAID_FENCE = re.compile(r"^```mermaid\s*$\n(.*?)^```\s*$", re.MULTILINE | re.DOTALL)

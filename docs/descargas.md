@@ -11,8 +11,8 @@ La documentación MkDocs de este proyecto es la única referencia canónica. Los
 
 | Artefacto | Ruta | Cobertura |
 |---|---|---|
-| HTML autocontenido | `docs/downloads/Replicant-Lab.html` | Toda la navegación MkDocs, índice interno y dieciocho Mermaid |
-| PDF A4 | `docs/downloads/Replicant-Lab.pdf` | Portada, índice, documentación completa, numeración y dieciocho Mermaid |
+| HTML autocontenido | `docs/downloads/Replicant-Lab.html` | Toda la navegación MkDocs, índice interno y veinte diagramas Mermaid |
+| PDF A4 | `docs/downloads/Replicant-Lab.pdf` | Portada, índice, documentación completa, numeración y veinte diagramas Mermaid |
 
 No se mantiene ninguna copia alternativa.
 
@@ -34,7 +34,10 @@ Cada pareja HTML/PDF se genera desde la misma página Markdown incluida en la na
 | Web corporativa TRL | [Descargar](downloads/apps/web-corporativa-trl.html) | [Descargar](downloads/apps/web-corporativa-trl.pdf) |
 | Replicant Lab | [Descargar](downloads/apps/replicant-lab.html) | [Descargar](downloads/apps/replicant-lab.pdf) |
 | ErasmusHomes · Control del MVP | [Descargar](downloads/apps/erasmushomes-control.html) | [Descargar](downloads/apps/erasmushomes-control.pdf) |
-| Backups Lab v1.1.3 | [Descargar](downloads/apps/backups-lab.html) | [Descargar](downloads/apps/backups-lab.pdf) |
+| Backups Lab | [Descargar](downloads/apps/backups-lab.html) | [Descargar](downloads/apps/backups-lab.pdf) |
+| Moon Capital | [Descargar](downloads/apps/moon-capital.html) | [Descargar](downloads/apps/moon-capital.pdf) |
+| CiclosBTC | [Descargar](downloads/apps/btc-cycle-lab.html) | [Descargar](downloads/apps/btc-cycle-lab.pdf) |
+| RELATICK-CLAUDE | [Descargar](downloads/apps/relatick.html) | [Descargar](downloads/apps/relatick.pdf) |
 
 ## Propiedades verificables
 

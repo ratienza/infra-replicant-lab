@@ -164,7 +164,7 @@ def render_standalone(data: dict, sha: str, synced_at: str, sync_state: str, doc
     blockers = [task for task in tasks if task["status"] == "blocked"]
     state_label = {"synchronized": "Sincronizado", "stale": "Desactualizado", "error": "Error de sincronización"}[sync_state]
     icon_path = Path(__file__).resolve().parents[1] / "docs/control/erasmushomes/favicon.svg"
-    favicon = base64.b64encode(icon_path.read_bytes()).decode("ascii")
+    favicon = base64.b64encode(icon_path.read_text(encoding="utf-8").encode("utf-8")).decode("ascii")
     content = [
         '<!doctype html><html lang="es"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',

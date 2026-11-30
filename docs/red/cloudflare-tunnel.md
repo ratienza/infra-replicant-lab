@@ -3,9 +3,9 @@
 Guía canónica de publicación externa de Replicant Lab. Documenta el estado implantado de **Cloudflare Tunnel + Cloudflare Access + Google IdP** para servicios seleccionados de Nexus.
 
 !!! success "Estado vigente"
-    **Implementado:** un único Tunnel `replicant-launch`, seis hostnames históricos y los accesos protegidos de producción/previa CryptoWallet. Google y separación de políticas constan en RL-CF-002; la observación actual confirma redirección Access de los dos nuevos hostnames, sin inspección administrativa de sus políticas.
+    **Inventario documentado:** el Tunnel `replicant-launch` enlaza los seis servicios iniciales, CryptoWallet, Backups Lab, Moon Capital y RELATICK-CLAUDE. CiclosBTC usa una ruta del propio App Launch. Google y las políticas independientes de los seis hostnames iniciales constan en RL-CF-002.
 
-    **Pendiente operativo:** prueba autenticada desde móvil por hostname, comprobación administrativa de nuevos accesos, monitorización/alertas y recuperación del Tunnel. `Apps_Lauch#15` ya está fusionado y sus enlaces protegidos figuran en el catálogo servido.
+    **Pendiente operativo:** cotejar las rutas con el Tunnel y las políticas activas, probar el acceso autorizado desde móvil y mantener monitorización y recuperación.
 
     **No implantado:** Authentik. Se conserva únicamente como posible evolución futura.
 
@@ -24,21 +24,21 @@ flowchart TB
     A <--> G["Google IdP"]
     A --> T["Tunnel replicant-launch"]
     T --> F["cloudflared en Nexus"]
-    F --> L["Launch y documentación"]
-    F --> S["Salones, Pádel y Red"]
-    F --> E["Cartera: 8085, OIDC y PIN"]
-    F --> W["CryptoWallet: 8516 y previa 8517"]
+    F --> L["Launch, Docs y CiclosBTC"]
+    F --> S["Salones, Pádel, Red y Backups"]
+    F --> E["Cartera, CryptoWallet y Moon Capital"]
+    F --> W["RELATICK-CLAUDE"]
 ```
 
 ### Regla esencial
 
 **Tunnel ≠ autenticación.** El Tunnel transporta tráfico. **Google** autentica la identidad y **Cloudflare Access** decide si esa identidad puede entrar en cada aplicación.
 
-Compartir Tunnel tampoco comparte permisos: cada hostname tiene una aplicación Access y una política independiente.
+Los servicios protegidos tienen su política Access. Las rutas bajo un mismo hostname, como CiclosBTC en Launch, siguen la política aplicable a esa ruta. La copia de DigitalOcean tiene su propio acceso.
 
 ## Inventario implantado
 
-| Aplicación Access | Hostname | Origen en Nexus |
+| Servicio | Hostname o ruta | Origen en Nexus |
 |---|---|---|
 | Replicant Launch | `launch.thereplicantlab.com` | `http://localhost:80` |
 | Replicant Salones | `salones.thereplicantlab.com` | `http://192.168.18.220:8081` |
@@ -48,6 +48,12 @@ Compartir Tunnel tampoco comparte permisos: cada hostname tiene una aplicación 
 | Cartera Estratégica | `cartera.thereplicantlab.com` | `http://192.168.18.220:8085` |
 | CryptoWallet producción · acceso protegido observado | `cryptowallet.thereplicantlab.com` | `http://127.0.0.1:8516` |
 | CryptoWallet previa · acceso protegido observado | `cryptowallet-preview.thereplicantlab.com` | `http://127.0.0.1:8517` |
+| Backups Lab | `backups.thereplicantlab.com` | Nexus, puerto `8087` |
+| Moon Capital | `mooncapital.thereplicantlab.com` | `http://127.0.0.1:8766` · proxy Nginx |
+| RELATICK-CLAUDE · demo | `relatick.thereplicantlab.com` | Nexus, puerto `8088` |
+| CiclosBTC | `launch.thereplicantlab.com/btc-cycle-lab/` | Ruta bajo el hostname de App Launch |
+
+Los puertos de Backups Lab y RELATICK corresponden a sus servicios en Nexus. El origen exacto se comprueba en el Tunnel. CiclosBTC tiene además [una ruta separada en DigitalOcean](https://app.raulatienza.com/btc-cycle-lab/).
 
 Configuración histórica registrada en RL-CF-002 para los seis servicios originales (no certifica por extrapolación los valores actuales de CryptoWallet):
 
@@ -90,6 +96,9 @@ Cloudflare protege la **ruta externa**, no la LAN. Los accesos locales siguen fu
 | Reserva Pistas UTP | Nexus, puerto `8083` |
 | Control de Red | Nexus, puerto `8084` |
 | Cartera Estratégica | Nexus, puerto `8085`; OIDC interno y PIN |
+| Backups Lab | Nexus, puerto `8087` |
+| RELATICK-CLAUDE · demo | Nexus, puerto `8088`; sesión de la aplicación |
+| RELATICK-CLAUDE · Mailpit | Nexus, puerto `8089`; acceso local |
 
 No se ha implantado DNS local nuevo, HTTPS interno ni cambios generales de binding como parte de RL-CF-002.
 

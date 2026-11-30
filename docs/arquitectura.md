@@ -42,15 +42,15 @@ flowchart TB
     A <--> G["Google IdP"]
     A --> T["Tunnel replicant-launch"]
     T --> F["cloudflared en Nexus"]
-    F --> L["Launch y documentación"]
-    F --> S["Salones, Pádel y Red"]
-    F --> E["Cartera: 8085, OIDC y PIN"]
-    F --> W["CryptoWallet: 8516 y previa 8517"]
+    F --> L["Launch, Docs y CiclosBTC"]
+    F --> S["Salones, Pádel, Red y Backups"]
+    F --> E["Cartera, CryptoWallet y Moon Capital"]
+    F --> W["RELATICK-CLAUDE"]
 ```
 
 El orden lógico es **HTTPS/DNS → Access → Google IdP → política Access → Tunnel → origen Nexus**. El Tunnel transporta tráfico; **no autentica usuarios**.
 
-Cada hostname tiene una aplicación y una política Access independientes. Compartir el mismo Tunnel no implica compartir autorización.
+Cada hostname protegido aplica su política Access. CiclosBTC en Nexus usa una ruta de Launch. La publicación en DigitalOcean tiene su propio acceso.
 
 | Servicio Nexus | Hostname externo | Origen |
 |---|---|---|
@@ -62,6 +62,12 @@ Cada hostname tiene una aplicación y una política Access independientes. Compa
 | Cartera Estratégica | `cartera.thereplicantlab.com` | `http://192.168.18.220:8085` |
 | CryptoWallet producción | `cryptowallet.thereplicantlab.com` | `http://127.0.0.1:8516` |
 | CryptoWallet previa | `cryptowallet-preview.thereplicantlab.com` | `http://127.0.0.1:8517` |
+| Backups Lab | `backups.thereplicantlab.com` | Nexus, puerto `8087` |
+| Moon Capital | `mooncapital.thereplicantlab.com` | `http://127.0.0.1:8766` · proxy Nginx |
+| RELATICK-CLAUDE · demo | `relatick.thereplicantlab.com` | Nexus, puerto `8088` |
+| CiclosBTC | `launch.thereplicantlab.com/btc-cycle-lab/` | Ruta bajo el hostname de App Launch |
+
+Los puertos de Backups Lab y RELATICK corresponden a sus servicios en Nexus. El origen exacto se comprueba en el Tunnel. CiclosBTC tiene además [una ruta separada en DigitalOcean](https://app.raulatienza.com/btc-cycle-lab/).
 
 ## LAN y host físico
 
@@ -72,7 +78,7 @@ flowchart TB
         N["Nexus<br/>Ubuntu 24.04 LTS<br/>192.168.18.220"]
         R -->|Hyper-V| N
         N --> NR["Docker / servicios internos"]
-        NR --> CE["Cartera Estratégica v2.0.0<br/>Streamlit :8085 · LAN + origen Tunnel"]
+        NR --> CE["Cartera Estratégica v2.2.1<br/>Streamlit :8085 · LAN + origen Tunnel"]
         CE --> DB["SQLite privada real<br/>CARTERA_DB_PATH"]
         API["API oficial Indexa"] --> CE
     end
@@ -82,7 +88,7 @@ flowchart TB
     GH --> GC["Google Cloud<br/>Cloud Run / Firebase"]
 ```
 
-Los accesos LAN por IP y puerto permanecen independientes de Cloudflare Access. No se ha introducido HTTPS interno ni un DNS local nuevo. Cartera Estratégica v2.0.0 se ejecuta en Nexus, mantiene su bind LAN `:8085` y se publica por el Tunnel solo mediante `cartera.thereplicantlab.com`. App Launch `:80` enlaza el acceso protegido y la ficha técnica; no ejecuta la app. La SQLite montada es la base privada real aunque su archivo se llame `cartera-demo.db`.
+Los accesos LAN por IP y puerto permanecen independientes de Cloudflare Access. No se ha introducido HTTPS interno ni un DNS local nuevo. Cartera Estratégica v2.2.1 se ejecuta en Nexus, mantiene su bind LAN `:8085` y se publica por el Tunnel solo mediante `cartera.thereplicantlab.com`. App Launch `:80` enlaza el acceso protegido y la ficha técnica; no ejecuta la app. La SQLite montada es la base privada real aunque su archivo se llame `cartera-demo.db`.
 
 ## App Launch multientorno
 
@@ -115,7 +121,7 @@ El catálogo se selecciona durante el despliegue. Cada host recibe únicamente s
 | Google IdP | Autenticación de identidad para Access |
 | Cloudflare Tunnel | Transporte saliente seguro entre Cloudflare y Nexus |
 | App Launch | Catálogo y navegación hacia aplicaciones locales o remotas |
-| Cartera Estratégica | v2.0.0 privada en Nexus `:8085`; SQLite real, Google OAuth + PIN y cuenta Indexa desde su API oficial |
+| Cartera Estratégica | v2.2.1 privada en Nexus `:8085`; SQLite real, Google OAuth + PIN y cuenta Indexa desde su API oficial |
 | `/opt/data`, `/opt/secrets`, `/opt/backups` | Datos, secretos y copias fuera de Git |
 
 !!! important "Reglas de lectura"
@@ -125,9 +131,9 @@ Docker es el patrón preferido para servicios internos de Nexus cuando encaja, n
 
 ## Estado actual de seguridad externa
 
-**Implementado:** Cloudflare Tunnel con seis hostnames históricos y producción/previa CryptoWallet. Google como IdP y separación de políticas documentadas en el despliegue histórico. Los nuevos accesos redirigen a Access sin sesión; no se infiere de esa respuesta el contenido administrativo actual de sus políticas. Cartera añade además Google OIDC interno y PIN de seis cifras.
+**Inventario documentado:** el Tunnel incluye los hostnames iniciales, CryptoWallet, Backups Lab, Moon Capital y la demo RELATICK-CLAUDE. Google autentica según la política de cada hostname. Cartera, CryptoWallet, Moon Capital y RELATICK aplican controles propios dentro de la aplicación.
 
-**Pendiente operativo general:** validar desde móvil cada aplicación protegida y añadir monitorización/alertas del Tunnel. La actualización del catálogo Cartera v2.0.0 se documenta por separado.
+**Pendiente operativo general:** validar desde móvil cada aplicación protegida y añadir monitorización/alertas del Tunnel.
 
 Authentik queda como evolución opcional futura; no forma parte del runtime actual.
 

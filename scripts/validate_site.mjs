@@ -36,6 +36,9 @@ const routes = [
   { route: "/aplicaciones/cartera-estrategica/", name: "cartera", diagrams: 2 },
   { route: "/aplicaciones/cryptowallet/", name: "cryptowallet", diagrams: 0 },
   { route: "/aplicaciones/moon-capital/", name: "moon-capital", diagrams: 0 },
+  { route: "/aplicaciones/btc-cycle-lab/", name: "btc-cycle-lab", diagrams: 0 },
+  { route: "/aplicaciones/relatick/", name: "relatick", diagrams: 1 },
+  { route: "/aplicaciones/relatick-operacion/", name: "relatick-operation", diagrams: 1 },
   { route: "/aplicaciones/web-corporativa-trl/", name: "web-corporativa-trl", diagrams: 1 },
   { route: "/aplicaciones/replicant-lab/", name: "replicant-lab", diagrams: 0 },
   { route: "/aplicaciones/erasmushomes-control/", name: "erasmushomes-control", diagrams: 0 },
@@ -114,7 +117,7 @@ for (const item of routes) {
         };
       })(),
     }));
-    const required = ["replicant-launch", "launch.thereplicantlab.com", "Cloudflare Access + Google", "Authentik + Google", "localhost:80"];
+    const required = ["replicant-launch", "launch.thereplicantlab.com", "Cloudflare Access + Google", "Authentik + Google", "localhost:80", "backups.thereplicantlab.com", "mooncapital.thereplicantlab.com", "relatick.thereplicantlab.com", "/btc-cycle-lab/"];
     const red = cloudflare.tabs.indexOf("Red");
     const cloudflareTab = cloudflare.tabs.indexOf("Cloudflare");
     const pending = cloudflare.tabs.indexOf("Pendientes");
@@ -152,21 +155,21 @@ for (const item of routes) {
       legacyMarkdownLinks: [...document.querySelectorAll(".app-card a")].filter(link => /aplicaciones\/.+\.md$/.test(link.getAttribute("href") ?? "")).length,
     }));
     if (
-      catalog.cards !== 14 || catalog.types !== 14 || catalog.links.length !== 14 || catalog.legacyMarkdownLinks !== 0
-      || !catalog.links.some(link => link?.endsWith("/relatick.html"))
+      catalog.cards !== 16 || catalog.types !== 16 || catalog.links.length !== 16 || catalog.legacyMarkdownLinks !== 0
+      || !["relatick", "moon-capital", "btc-cycle-lab"].every(slug => catalog.links.some(link => link?.endsWith("/" + slug + ".html")))
       || catalog.descriptions.some(length => length < 250)
       || catalog.links.some(link => !link?.includes("/downloads/apps/") || !link.endsWith(".html"))
     ) {
       failures.push(`${item.route}: invalid application catalog ${JSON.stringify(catalog)}`);
     }
   }
-  if (item.route.startsWith("/aplicaciones/") && item.name !== "applications") {
+  if (item.route.startsWith("/aplicaciones/") && !["applications", "relatick-operation"].includes(item.name)) {
     const application = await page.evaluate(() => ({
       hasAccesses: [...document.querySelectorAll("main h2")].some(heading => heading.textContent.trim() === "Accesos"),
       hasFicha: [...document.querySelectorAll("main a")].some(link => /\/downloads\/apps\/.+\.html$/.test(link.href)),
       left: [...document.querySelectorAll(".md-sidebar--primary nav a")].map(link => link.textContent.replace(/\s+/g, " ").trim()),
     }));
-    const expectedApps = ["Índice", "PULA", "App Launch", "ErasmusHomes · Control del MVP", "Salones AV", "Reserva-Pistas-UTP", "Consumos Cupra", "CV de Raúl", "Control de Red", "Cartera Estratégica", "CryptoWallet", "Replicant Lab"];
+    const expectedApps = ["Índice", "PULA", "App Launch", "ErasmusHomes · Control del MVP", "Salones AV", "Reserva-Pistas-UTP", "Consumos Cupra", "CV de Raúl", "Control de Red", "Cartera Estratégica", "CryptoWallet", "Replicant Lab", "Moon Capital", "CiclosBTC", "RELATICK-CLAUDE"];
     if (!application.hasAccesses || !application.hasFicha || !expectedApps.every(value => application.left.includes(value))) {
       failures.push(`${item.route}: incomplete application access/navigation ${JSON.stringify(application)}`);
     }
@@ -406,6 +409,8 @@ for (const slug of [
   "cartera-estrategica",
   "cryptowallet",
   "moon-capital",
+  "btc-cycle-lab",
+  "relatick",
   "replicant-lab",
   "erasmushomes-control",
 ]) {
@@ -414,7 +419,7 @@ for (const slug of [
     pdf: await compareDownload(`downloads/apps/${slug}.pdf`, "application/pdf"),
   };
 }
-if (totalDiagrams !== 18) failures.push(`Expected eighteen Mermaid diagrams across site, got ${totalDiagrams}`);
+if (totalDiagrams !== 20) failures.push(`Expected twenty Mermaid diagrams across site, got ${totalDiagrams}`);
 if (failures.length) throw new Error(failures.join("\n"));
 
 const report = {

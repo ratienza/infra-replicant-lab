@@ -1,4 +1,10 @@
-# Aplicación · Backups Lab v1.1.3
+# Aplicación · Backups Lab
+
+## Estado observado · 30/11/2026
+
+El checkout de Nexus está en [`d2fb62a`](https://github.com/ratienza/backups-lab/commit/d2fb62a97) y los contenedores sirven imágenes locales. El historial incorpora el alta auditada desde el descubrimiento, el tratamiento de checkouts auxiliares y los nuevos horarios desactivados por defecto. La detección de una app, su alta y una copia con recuperación verificada son estados distintos. La cobertura y los horarios efectivos se consultan en el [panel privado](https://backups.thereplicantlab.com/).
+
+## Historial · v1.1.3
 
 Versión correctiva 1.1.3, 15/10/2026. Fusionada, publicada y verificada técnicamente; no se atribuye una aceptación humana nueva. Repositorio [ratienza/backups-lab](https://github.com/ratienza/backups-lab), [release v1.1.3](https://github.com/ratienza/backups-lab/releases/tag/v1.1.3), PR funcional [#31](https://github.com/ratienza/backups-lab/pull/31) y evidencia [#32](https://github.com/ratienza/backups-lab/pull/32). Runtime/tag `1e7acbef8235faeb43ac8f7eeb07a70b24927abd`; sello documental posterior `d59a6fc803f741cb983b82ae0233ac66d754f2d7`. Las versiones anteriores permanecen históricas e inmutables.
 
