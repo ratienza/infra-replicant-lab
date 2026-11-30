@@ -117,7 +117,7 @@ for (const item of routes) {
         };
       })(),
     }));
-    const required = ["replicant-launch", "launch.thereplicantlab.com", "Cloudflare Access + Google", "Authentik + Google", "localhost:80", "backups.thereplicantlab.com", "mooncapital.thereplicantlab.com", "relatick.thereplicantlab.com", "/btc-cycle-lab/"];
+    const required = ["replicant-launch", "launch.thereplicantlab.com", "Cloudflare Access + Google", "Authentik + Google", "localhost:80", "backups.thereplicantlab.com", "mooncapital.thereplicantlab.com", "relatick.thereplicantlab.com", "ciclos.thereplicantlab.com"];
     const red = cloudflare.tabs.indexOf("Red");
     const cloudflareTab = cloudflare.tabs.indexOf("Cloudflare");
     const pending = cloudflare.tabs.indexOf("Pendientes");

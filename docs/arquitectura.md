@@ -42,7 +42,8 @@ flowchart TB
     A <--> G["Google IdP"]
     A --> T["Tunnel replicant-launch"]
     T --> F["cloudflared en Nexus"]
-    F --> L["Launch, Docs, Hub y CiclosBTC"]
+    F --> L["Launch, Docs y Hub"]
+    F --> B["CiclosBTC · servicio propio"]
     F --> S["Salones, Pádel, Red y Backups"]
     F --> E["Cartera, CryptoWallet y Moon Capital"]
     F --> W["RELATICK-CLAUDE, Mailpit y Soporte SH"]
@@ -50,7 +51,7 @@ flowchart TB
 
 El orden lógico es **HTTPS/DNS → Access → Google IdP → política Access → Tunnel → origen Nexus**. El Tunnel transporta tráfico; **no autentica usuarios**.
 
-Cada hostname protegido aplica su política Access. CiclosBTC en Nexus usa una ruta de Launch. La publicación en DigitalOcean tiene su propio acceso.
+Cada hostname protegido aplica su política Access. CiclosBTC en Nexus tiene un origen propio en loopback. La ruta histórica de Launch redirige al dominio dedicado. La publicación en DigitalOcean tiene su propio acceso.
 
 | Servicio Nexus | Hostname externo | Origen |
 |---|---|---|
@@ -68,7 +69,7 @@ Cada hostname protegido aplica su política Access. CiclosBTC en Nexus usa una r
 | Mailpit · correo de pruebas | `mailpit.thereplicantlab.com` | `http://192.168.18.220:8089` |
 | Soporte SH · réplica Relatick | `soportesh.thereplicantlab.com` | `http://127.0.0.1:8190` |
 | Business Hub privado | `hub.thereplicantlab.com` | `http://127.0.0.1:8091` |
-| CiclosBTC | `launch.thereplicantlab.com/btc-cycle-lab/` | Ruta bajo el hostname de App Launch |
+| CiclosBTC | `ciclos.thereplicantlab.com` | `http://127.0.0.1:8092` |
 
 Los orígenes de la tabla corresponden a las rutas verificadas en el panel del Tunnel el 30/11/2026. El Business Hub usa Google y una política Access individual. El conector valida el token para la audiencia del Hub y el origen escucha en loopback. Las rutas de Mailpit y Soporte SH se registran como parte del inventario de infraestructura. CiclosBTC tiene además [una ruta separada en DigitalOcean](https://app.raulatienza.com/btc-cycle-lab/).
 

@@ -7,12 +7,23 @@ Laboratorio de análisis de ciclos de Bitcoin. Reúne reloj de ciclo, proyeccion
 | Fuente | [ratienza/ciclosbtc](https://github.com/ratienza/ciclosbtc) · repositorio privado |
 | Versión del proyecto | MVP 1.1.0 según el README versionado |
 | Stack | Node.js, HTML, CSS y JavaScript |
-| Acceso Nexus | [CiclosBTC en Launch](https://launch.thereplicantlab.com/btc-cycle-lab/) |
+| Acceso Nexus | [CiclosBTC · HTTPS protegido](https://ciclos.thereplicantlab.com/) |
 | Acceso DigitalOcean | [CiclosBTC en el catálogo público](https://app.raulatienza.com/btc-cycle-lab/) |
 
 ## Accesos
 
-Los dos catálogos [versionados en Launch](https://github.com/ratienza/Apps_Lauch/tree/ab0abfd141c6ae730bdef8e83a5085273afdaa7b/catalogs) incluyen la aplicación. Nexus usa una ruta bajo el hostname de Launch y DigitalOcean usa su propio portal. Ambas rutas respondieron HTTP 200 el 30/11/2026. En Nexus, el contenedor `ciclosbtc:1.1.0-25aca09` expone `8080/tcp` en la red Docker y el proxy de Launch sirve `/btc-cycle-lab/`. El estado de la integración Claude y la revisión exacta en DigitalOcean quedan por verificar.
+[Launch Nexus](https://launch.thereplicantlab.com/) abre el servicio dedicado. La ruta anterior bajo Launch redirige al dominio nuevo. El acceso HTTPS usa Google, la lista de usuarios autorizados de Launch y la validación del token en el túnel. La entrada de DigitalOcean conserva su enlace propio.
+
+| Componente Nexus | Estado |
+|---|---|
+| Origen de Cloudflare | `http://127.0.0.1:8092` |
+| Proyecto Compose | `/opt/apps/ciclosbtc/runtime/compose.yml` |
+| Aplicación | `ciclosbtc-app` · imagen `ciclosbtc:1.1.0-25aca09` · Node.js `8080/tcp` en la red privada `ciclosbtc_default` |
+| Gateway | `ciclosbtc-gateway` · Nginx · sirve inicio, estado, consultas de Claude y salud |
+| Persistencia | Volumen Docker `ciclosbtc-data` montado en `/app/data` |
+| Copia previa | `runtime/backups/pre-separacion-*.tar.gz` · archivo comprobado antes de iniciar la nueva instancia |
+
+Se verificaron la página autenticada, el estado del origen y el acceso anónimo a la pantalla de autenticación. La prueba de publicación no generó consultas de pago a Claude. La revisión exacta de DigitalOcean se comprueba por separado.
 
 ## Datos y operación
 
