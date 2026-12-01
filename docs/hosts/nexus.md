@@ -67,7 +67,7 @@ Además de los servicios de la tabla, CiclosBTC ejecuta `ciclosbtc:1.1.0-25aca09
 
 ## Business Hub privado
 
-El [Business Hub](https://hub.thereplicantlab.com/) se sirve en Nexus desde `/opt/apps/replicant-lab-business-hub` mediante Nginx y Compose. La publicación del 30/11/2026 contiene la revisión `1f105c7` de [replicant-lab-business](https://github.com/ratienza/replicant-lab-business). Access autoriza al propietario con Google. El servicio escucha en `127.0.0.1:8091` y el túnel valida el token. La entrada anónima redirige a Access y el inventario se comprobó tras autenticación.
+El [Business Hub](https://hub.thereplicantlab.com/) se sirve en Nexus desde `/opt/apps/replicant-lab-business-hub` mediante Nginx y Compose. La publicación inicial del 30/11/2026 partió de la revisión `1f105c7` de [replicant-lab-business](https://github.com/ratienza/replicant-lab-business). El despliegue registra la revisión activa en `/opt/apps/replicant-lab-business-hub/revision`. Access autoriza al propietario con Google. El servicio escucha en `127.0.0.1:8091` y el túnel valida el token. La entrada anónima redirige a Access y el inventario se comprobó tras autenticación.
 
 ## RELATICK-CLAUDE · Demo congelada
 

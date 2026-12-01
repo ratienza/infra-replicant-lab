@@ -16,9 +16,9 @@ con estados sintéticos aislados. [Publicación, pruebas y rollback](../cambios/
 Las versiones, imágenes y comprobaciones anteriores se conservan como historial.
 
 
-## Estado vigente · V1.7.7 · 13/11/2026
+## Archivo histórico · V1.7.7 · 13/11/2026
 
-**CryptoWallet V1.7.7 está publicada y verificada en Nexus.** Versión de producción `cryptowallet:1.7.7-513d941bb9d7`, código en [PR #63](https://github.com/ratienza/cryptowallet/pull/63), cierre documental en [PR #64](https://github.com/ratienza/cryptowallet/pull/64) y etiqueta [v1.7.7](https://github.com/ratienza/cryptowallet/tree/v1.7.7).
+**CryptoWallet V1.7.7 quedó publicada y verificada en Nexus.** Imagen de aquella revisión `cryptowallet:1.7.7-513d941bb9d7`, código en [PR #63](https://github.com/ratienza/cryptowallet/pull/63), cierre documental en [PR #64](https://github.com/ratienza/cryptowallet/pull/64) y etiqueta [v1.7.7](https://github.com/ratienza/cryptowallet/tree/v1.7.7).
 
 - **Actualización Bit2Me completa:** el botón único consulta compras de Wallet, historial general de Wallet, transferencias Pro y fills de trading. Los ingresos bancarios `deposit/funding` no aparecían con el antiguo filtro `operation=deposit`; ya se recuperan por el historial sin filtro.
 - **Cadena real comprobada el 13/11:** ingreso externo de **1.000 EUR**, traslado Wallet→Pro de 1.000 EUR y compra **USDC/EUR** por 999,99999999 EUR; 1.104,85029278 USDC brutos menos 0,1099326 USDC de comisión = **1.104,74036018 USDC netos**. Los tres movimientos se detectan y el traspaso se concilia sin duplicar aportaciones.

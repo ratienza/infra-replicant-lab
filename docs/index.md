@@ -102,12 +102,12 @@ Este gráfico separa dos ideas que antes aparecían mezcladas: **dónde se despl
 | GitHub desde Nexus | ✅ Operativo |
 | App Launch | ✅ LAN Nexus `80` + DigitalOcean; ✅ ruta externa Cloudflare para Nexus |
 | Cloudflare Tunnel | ✅ [Inventario de hostnames y rutas](red/cloudflare-tunnel.md) · `replicant-launch` |
-| Puerto `8080` | ✅ Libre y no asignado |
 | Salones AV | ✅ Operativa en Nexus · `8081` · Git/Nexus reconciliados en `8c0bc08` |
 | Replicant Lab en Nexus | ✅ Runtime Nginx estático validado · `8082` |
+| Business Hub privado | ✅ [Abrir Hub](https://hub.thereplicantlab.com/) · Nexus `8091` en loopback · Google mediante Cloudflare Access |
 | Reserva-Pistas-UTP | ✅ Validada y observada en Nexus · `8083` |
 | Cartera Estratégica | ✅ [v2.2.1 y acceso común TRL](aplicaciones/cartera-estrategica.md) · Nexus `8085` · OAuth interno + PIN · Indexa API oficial |
-| CryptoWallet | ✅ [V1.7.8 y acceso común TRL](aplicaciones/cryptowallet.md) · Nexus `8516` · Wallet ingresos fiat + Pro, compra USDC/EUR, traslado sin duplicados; confirmación personal pendiente · Google interno, PIN, privacidad ON · previa independiente `8517` |
+| CryptoWallet | ✅ [V1.7.8 y acceso común TRL](aplicaciones/cryptowallet.md) · Nexus `8516` · conciliación Wallet/Pro · Google interno, PIN, privacidad ON · previa independiente `8517` |
 | Moon Capital | ✅ [v1.1.0, acceso privado](aplicaciones/moon-capital.md) · Nexus |
 | CiclosBTC | ✅ [v1.1.0, análisis de ciclos BTC/USD](aplicaciones/btc-cycle-lab.md) · Nexus y DigitalOcean |
 | RELATICK-CLAUDE | ✅ [Demo congelada](aplicaciones/relatick.md) · Nexus · `1add8a6` |
@@ -117,7 +117,7 @@ Este gráfico separa dos ideas que antes aparecían mezcladas: **dónde se despl
 | CV | ✅ Firebase Hosting · HTTP `200` · deuda POST-CARTERA |
 | Control de Red | ✅ Herramienta local · demo Nexus read-only en `8084` · separación de datos POST-CARTERA |
 | Producción DigitalOcean | ✅ App Launch y Reservas; no es runtime de Consumos ni CV |
-| Backups Nexus | ⏳ Política global pendiente; copias locales CryptoWallet V1.7.6 operativas y réplica Drive gestionada por Backups Lab |
+| Backups Nexus | ⏳ La cobertura global se sigue en [Pendientes](pendientes/backups-drive.md) · [Backups Lab](aplicaciones/backups-lab.md) registra contratos y copias por aplicación |
 | Nombres locales | ✅ `replicant` y `nexus` mediante `hosts` en Replicant |
 
 ## Cómo usar esta documentación
