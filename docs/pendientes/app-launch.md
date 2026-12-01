@@ -14,8 +14,8 @@ Cloudflare Access + Google ya está implantado para Launch, Salones, Docs, Páde
 
 Pendiente:
 
-- `Apps_Lauch#15` ya fusionado; catálogo servido el 08/10/2026 con hostnames protegidos. No sigue pendiente.
-- Ajustar metadatos de CryptoWallet a V1.0 (descripción y enlace secundario a la ficha); la tarjeta ya abre producción. Hacerlo en su repositorio y validar el catálogo, sin alterar datos financieros.
+- Añadir enlaces secundarios a las fichas de CryptoWallet v1.7.8 y Backups Lab. Las tarjetas ya abren sus servicios en Nexus.
+- Revisar los PR abiertos y la navegación frente al catálogo vigente. [Contraste del 1 de diciembre](../aplicaciones/app-launch.md#pendientes-al-1-de-diciembre-de-2026).
 - Validar desde móvil cada aplicación tras el despliegue.
 - Auditar el Launch duplicado de DigitalOcean antes de retirarlo, redirigirlo o cambiar enlaces.
 

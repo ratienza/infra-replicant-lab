@@ -1,5 +1,7 @@
 # Aplicaciones
 
+[Consultar el estado y los pendientes de cada aplicación](../pendientes/index.md).
+
 Catálogo operativo del laboratorio. Cada ficha técnica se abre como documento HTML independiente y autocontenido.
 
 <style>

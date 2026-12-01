@@ -1,17 +1,37 @@
 # Pendientes · Resumen
 
-No hay incidencias críticas abiertas en Salones AV, Consumos Cupra o Reserva-Pistas-UTP. Las fases 2A, 2B y 2C permanecen cerradas.
+**Corte del 1 de diciembre de 2026.** Revisión de 21 aplicaciones, líneas de producto y servicios. Las fichas enlazan los encargos, las incidencias y las comprobaciones que sustentan cada estado.
 
-| Elemento | Tipo | Prioridad | Estado |
-|---|---|---:|---|
-| Cartera Estratégica | Sin bloqueante específico de publicación o autenticación | — | Publicada privada y validada |
-| PULA | Seguridad, operación y calidad | Alta | Pendiente |
-| CV / Firebase | CI, trazabilidad, seguridad y UX | Media | POST-CARTERA |
-| Control de Red | Separación de datos operativos | Media | POST-CARTERA |
-| Nexus | Política global de backups y gobierno de checkouts | Media | Pendiente de cobertura integral del host; Backups Lab cubre nueve alcances de aplicaciones |
-| Backups Lab | v1.1.3 publicada y verificada técnicamente; solo propuestas V2 reales | P1/P2 | [Backlog V2.0](backups-drive.md); sin requisitos v1.1.3 pendientes |
-| App Launch | Assets históricos, filtros y workflow de estado | Baja | Mejora opcional |
-| Cloudflare Tunnel + Access | Validación móvil/administrativa por hostname, alertas y recuperación | Alta | Tunnel operativo; catálogo #15 integrado/desplegado, controles transversales pendientes |
-| CryptoWallet | Finalizada la conciliación bancaria/Pro V1.7.7; quedan dos confirmaciones personales | Manual | Ingreso de 1.000 EUR y compra USDC/EUR listos para revisión; traslado interno sin efecto patrimonial. [Ficha](cryptowallet.md) |
+## Prioridades de cierre
 
-Cada detalle se mantiene una sola vez en su página de este grupo.
+1. **RELATICK-SH.** Completar el acta de instalación local de ENC-024 y el kit Windows de ENC-028 para el hito del **3 de diciembre**.
+2. **CiclosBTC.** Acreditar copia y recuperación aislada del volumen actual. La programación está desactivada y la última copia verificada es anterior al traslado.
+3. **Formulario móvil.** Repetir el envío desde el móvil de Raúl y comprobar la referencia, el registro y los correos.
+
+## Pendientes por aplicación y servicio
+
+| Aplicación o servicio | Estado | Próxima acción |
+|---|---|---|
+| [RELATICK-SH](../aplicaciones/relatick.md#pendientes-al-1-de-diciembre-de-2026) | Hito abierto | Acta WSL2, kit Windows, correo, rol Owner y marca por organización. |
+| [RELATICK-CLAUDE](../aplicaciones/relatick.md#pendientes-al-1-de-diciembre-de-2026) | Demo congelada | Decidir cuándo publicar las mejoras ya versionadas y revalidar el recorrido. |
+| [RELATICK-WORK](../aplicaciones/relatick.md#pendientes-al-1-de-diciembre-de-2026) | Aceptación pendiente | Revisar WO-008, altas, invitaciones IT y recorrido del ticket. |
+| [Cartera Estratégica](../aplicaciones/cartera-estrategica.md#pendientes-al-1-de-diciembre-de-2026) | Decisión | PR #41 en borrador. Actualización Indexa con app cerrada por priorizar. |
+| [CryptoWallet](../aplicaciones/cryptowallet.md#pendientes-al-1-de-diciembre-de-2026) | Validación del titular | Contrastar depósito y compra en Logbook. Dashboard #2 y evolución V2 abiertos. |
+| [Moon Capital](../aplicaciones/moon-capital.md#pendientes-al-1-de-diciembre-de-2026) | Validación de datos | Confirmar el reclamable de CHIRP. Copia diaria verificada. |
+| [CiclosBTC](../aplicaciones/btc-cycle-lab.md#pendientes-al-1-de-diciembre-de-2026) | Copia pendiente | Validar copia y restauración del servicio independiente. Asesor IA desactivado. |
+| [Web corporativa TRL](../aplicaciones/web-corporativa-trl.md#pendientes-al-1-de-diciembre-de-2026) | Validación móvil | Confirmar el envío real y conciliar las incidencias abiertas del asesor y del sitio. |
+| [Business Hub](../aplicaciones/replicant-lab.md#pendientes-al-1-de-diciembre-de-2026) | Seguimiento | Enlazar pendientes desde el inventario comercial y resolver originales de marca. Google ya operativo. |
+| [Replicant Lab Docs](../aplicaciones/replicant-lab.md#pendientes-al-1-de-diciembre-de-2026) | Conciliación en Git | Revisar PR documentales antiguos frente a las publicaciones vigentes. |
+| [App Launch](../aplicaciones/app-launch.md#pendientes-al-1-de-diciembre-de-2026) | Pendiente | Enlaces secundarios de Backups y CryptoWallet. Conciliar PR y validar ambos catálogos. |
+| [Backups Lab](../aplicaciones/backups-lab.md#pendientes-al-1-de-diciembre-de-2026) | Cobertura por verificar | Recuperación de CiclosBTC y evidencia separada de la réplica SH. V2 en backlog. |
+| [Nexus y Cloudflare Access](nexus.md) | Pendiente | Ensayar recuperación integral, revisar accesos y definir alertas. |
+| [Mailpit](../aplicaciones/relatick-operacion.md#pendientes-al-1-de-diciembre-de-2026) | Excepción autorizada | Mantener durante las demos, acordar después el momento de restringirlo. |
+| [ErasmusHomes](../aplicaciones/erasmushomes-control.md#pendientes) | Bloqueado · WK-01 | Cinco entrevistas y una vía de matching autorizada por ciudad. |
+| [PULA / PulaHomes](../aplicaciones/pula.md#pendientes-al-1-de-diciembre-de-2026) | Pendiente | Seguridad de API, separación de datos, falsos envíos, pruebas y CI. |
+| [Reserva Pistas UTP](../aplicaciones/reserva-pistas-utp.md#pendientes-al-1-de-diciembre-de-2026) | Publicación pendiente | Centrado en Nexus #10 e identidad en DigitalOcean #8. |
+| [Control de Red](../aplicaciones/control-red.md#pendientes-al-1-de-diciembre-de-2026) | Pendiente | Separar inventario y snapshots del código, con copia y ejemplos anonimizados. |
+| [CV de Raúl](../aplicaciones/cv-raul.md#pendientes-al-1-de-diciembre-de-2026) | Pendiente | Vincular revisión Firebase al commit e incorporar CI reproducible. |
+| [Consumos Cupra](../aplicaciones/consumos-cupra.md#pendientes-al-1-de-diciembre-de-2026) | Sin pendiente identificado | Mantenimiento operativo de dependencias externas. |
+| [Salones AV](../aplicaciones/salones-av.md#pendientes-al-1-de-diciembre-de-2026) | Sin pendiente identificado | Operación de la entrega vigente. |
+
+La fuente de cada tarea sigue siendo su encargo, incidencia o traspaso. Actualizar su estado en la ficha y en este índice al registrar nueva evidencia.

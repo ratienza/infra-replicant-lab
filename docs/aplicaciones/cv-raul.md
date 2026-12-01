@@ -1,5 +1,9 @@
 # Aplicación · CV de Raúl
 
+## Pendientes al 1 de diciembre de 2026
+
+Vincular la revisión pública de Firebase/Cloud Build con su commit, comprobar el trigger y añadir CI reproducible con lockfile y comprobación de tipos. Metadatos, contacto y caché siguen en el backlog. El CV queda fuera de Backups Lab por decisión de Raúl. [Detalle de Firebase](../pendientes/cv-firebase.md).
+
 Currículum y portfolio profesional público creado con AI Studio, con frontend Vite/Tailwind y descarga de PDF generada durante la compilación.
 
 ## Accesos

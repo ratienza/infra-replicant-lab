@@ -1,10 +1,8 @@
 # Pendientes · Nexus
 
-## Backups
+**Revisión del 1 de diciembre de 2026.** Queda definir y ensayar la recuperación integral del host, incluida la reprovisión de las configuraciones que se custodian fuera de Git. Backups Lab v1.1.10 tiene ocho programaciones activas y conserva evidencia de copia diaria de Moon Capital y la demo de RELATICK. La prioridad de cobertura es CiclosBTC tras el traslado. [Estado de copias](../aplicaciones/backups-lab.md#pendientes-al-1-de-diciembre-de-2026) · [Backlog V2](backups-drive.md).
 
-Definir una política global de backups y ejecutar una prueba de restauración. CryptoWallet V1.6.11 ya dispone de copias locales multibase verificadas, retención y restauración aislada bajo la topología read-only; esto no acredita respaldo remoto del host ni de otras aplicaciones.
-
-[Backups Lab v1.1.3](../aplicaciones/backups-lab.md) está publicado y verificado técnicamente con contratos de compatibilidad y nueve alcances Drive/recuperación aislada. Su retención ya estaba ON y se preservó; esto no acredita backup integral del host. Informe diario, log exportable y fuentes adicionales quedan en [Backlog V2.0](backups-drive.md), con decisiones pendientes.
+Queda confirmar la política de acceso externo de la réplica de RELATICK-SH. La excepción temporal de Mailpit se revisará al terminar las demos. [Operación de RELATICK](../aplicaciones/relatick-operacion.md#pendientes-al-1-de-diciembre-de-2026).
 
 ## Checkouts
 

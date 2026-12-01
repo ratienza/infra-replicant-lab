@@ -1,5 +1,10 @@
 # Aplicación · App Launch
 
+## Pendientes al 1 de diciembre de 2026
+
+- **Catálogo Nexus.** Añadir los enlaces secundarios a las fichas de Backups Lab y CryptoWallet. La tarjeta de CiclosBTC ya apunta al microservicio, con redirección desde el enlace antiguo.
+- **Git y destinos.** Conciliar [#32](https://github.com/ratienza/Apps_Lauch/pull/32) y [#33](https://github.com/ratienza/Apps_Lauch/pull/33) con [#37 fusionado](https://github.com/ratienza/Apps_Lauch/pull/37), y comprobar el [#29 de navegación](https://github.com/ratienza/Apps_Lauch/pull/29) contra el catálogo publicado. Validar enlaces y móvil por separado en Nexus y DigitalOcean. [Mejoras opcionales](../pendientes/app-launch.md).
+
 Catálogo **multientorno** y capa de navegación para acceder a aplicaciones públicas y servicios internos. Se publica en Nexus y DigitalOcean; la presentación es común, pero cada entorno puede recibir un catálogo diferente. App Launch no es el runtime de las aplicaciones enlazadas.
 
 ## Accesos

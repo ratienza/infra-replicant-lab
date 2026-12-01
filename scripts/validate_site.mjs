@@ -128,10 +128,10 @@ for (const item of routes) {
   if (item.name === "pending") {
     const pendingSummary = await page.evaluate(() => ({
       table: document.querySelector("main table")?.textContent ?? "",
-      postCartera: document.querySelector("main")?.textContent.includes("POST-CARTERA") ?? false,
+      linkedRows: document.querySelectorAll("main table tbody tr td:first-child a").length,
     }));
-    const required = ["CryptoWallet", "Cartera Estratégica", "PULA", "CV / Firebase", "Control de Red", "Nexus", "App Launch", "Cloudflare Tunnel"];
-    if (!required.every(value => pendingSummary.table.includes(value)) || !pendingSummary.postCartera) {
+    const required = ["CryptoWallet", "Cartera Estratégica", "PULA", "CV de Raúl", "Control de Red", "Nexus y Cloudflare Access", "App Launch", "RELATICK-SH", "CiclosBTC"];
+    if (!required.every(value => pendingSummary.table.includes(value)) || pendingSummary.linkedRows < 21) {
       failures.push(`${item.route}: incomplete pending summary ${JSON.stringify(pendingSummary)}`);
     }
   }

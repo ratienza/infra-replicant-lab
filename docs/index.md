@@ -7,6 +7,8 @@ Manual vivo de la infraestructura local y cloud del laboratorio: qué existe, d�
 
 > Las versiones portables se descargan desde el icono **⬇ Descargas** de la cabecera, junto al selector claro/oscuro.
 
+[Consultar los pendientes por aplicación al 1 de diciembre de 2026](pendientes/index.md).
+
 ## Arquitectura de un vistazo
 
 <div class="replicant-architecture" style="overflow-x:auto; margin:1rem 0;">

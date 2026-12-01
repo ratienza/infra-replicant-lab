@@ -1,5 +1,7 @@
 # Change Log
 
+- [1 de diciembre de 2026 · pendientes por aplicación](2026-12-01.md)
+
 - [30 de noviembre de 2026 · inventario de aplicaciones y accesos](2026-11-30.md)
 
 - [26 de noviembre de 2026 · acceso común TRL](2026-11-26.md)

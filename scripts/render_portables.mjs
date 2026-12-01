@@ -149,7 +149,7 @@ const changeLogDates = await page.evaluate(() => {
     .find(item => item.querySelector(":scope > .nav-group-label")?.textContent.trim() === "Change Log");
   return group ? [...group.querySelectorAll(":scope > .nav-children > [data-page-item] > a")].map(item => item.textContent.trim()) : [];
 });
-if (JSON.stringify(changeLogDates) !== JSON.stringify(["Índice", "30 de noviembre de 2026", "26 de noviembre de 2026", "13 de noviembre de 2026", "9 de noviembre de 2026", "31 de octubre de 2026", "17 de octubre de 2026", "16 de octubre de 2026", "15 de octubre de 2026", "14 de octubre de 2026", "13 de octubre de 2026", "12 de octubre de 2026", "10 de octubre de 2026", "9 de octubre de 2026", "8 de octubre de 2026", "4 de octubre de 2026", "13 de septiembre de 2026", "12 de septiembre de 2026", "6 de septiembre de 2026", "30 de agosto de 2026", "29 de agosto de 2026", "21 de agosto de 2026", "13 de agosto de 2026", "9 de agosto de 2026", "8 de agosto de 2026"])) {
+if (JSON.stringify(changeLogDates) !== JSON.stringify(["Índice", "1 de diciembre de 2026", "30 de noviembre de 2026", "26 de noviembre de 2026", "13 de noviembre de 2026", "9 de noviembre de 2026", "31 de octubre de 2026", "17 de octubre de 2026", "16 de octubre de 2026", "15 de octubre de 2026", "14 de octubre de 2026", "13 de octubre de 2026", "12 de octubre de 2026", "10 de octubre de 2026", "9 de octubre de 2026", "8 de octubre de 2026", "4 de octubre de 2026", "13 de septiembre de 2026", "12 de septiembre de 2026", "6 de septiembre de 2026", "30 de agosto de 2026", "29 de agosto de 2026", "21 de agosto de 2026", "13 de agosto de 2026", "9 de agosto de 2026", "8 de agosto de 2026"])) {
   throw new Error(`Change Log hierarchy differs from MkDocs nav: ${JSON.stringify(changeLogDates)}`);
 }
 
@@ -159,10 +159,10 @@ await page.goto(fileUrl + "#" + pendingPage, { waitUntil: "load" });
 await waitForActive(pendingPage);
 const pendingSummary = await page.evaluate(() => ({
   table: document.querySelector(".doc-page.is-active table")?.textContent ?? "",
-  postCartera: document.querySelector(".doc-page.is-active")?.textContent.includes("POST-CARTERA") ?? false,
+  dated: document.querySelector(".doc-page.is-active")?.textContent.includes("1 de diciembre de 2026") ?? false,
 }));
-const requiredPendingItems = ["CryptoWallet", "Cartera Estratégica", "PULA", "CV / Firebase", "Control de Red", "Nexus", "App Launch"];
-if (!requiredPendingItems.every(item => pendingSummary.table.includes(item)) || !pendingSummary.postCartera) {
+const requiredPendingItems = ["CryptoWallet", "Cartera Estratégica", "PULA", "CV de Raúl", "Control de Red", "Nexus", "App Launch", "RELATICK-SH", "CiclosBTC"];
+if (!requiredPendingItems.every(item => pendingSummary.table.includes(item)) || !pendingSummary.dated) {
   throw new Error(`Pending summary is incomplete: ${JSON.stringify(pendingSummary)}`);
 }
 await page.goto(fileUrl + "#page-2", { waitUntil: "load" });

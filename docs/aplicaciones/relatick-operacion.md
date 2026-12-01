@@ -1,5 +1,11 @@
 # RELATICK · Manuales y operación
 
+## Pendientes al 1 de diciembre de 2026
+
+- **RELATICK-SH.** Recoger el acta de la instalación local Windows/WSL2 y el kit de entrega. La réplica tiene su propio mecanismo de copias. Su aceptación operativa sigue el ENC-024. [Encargos y criterios](relatick.md#pendientes-al-1-de-diciembre-de-2026).
+- **Mailpit.** Raúl autorizó mantener el acceso actual durante las demos. Queda acordar cuándo restituir la restricción una vez terminen.
+- **SoporteSH.** La comprobación externa vio la pantalla de inicio de sesión propia. Queda confirmar la política de acceso exterior de la réplica con el titular.
+
 [Ficha de la aplicación](relatick.md) · [Entrar en RELATICK](https://relatick.thereplicantlab.com/)
 
 ## Manuales beta

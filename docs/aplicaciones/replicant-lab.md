@@ -1,5 +1,11 @@
 # Aplicación · Replicant Lab
 
+## Pendientes al 1 de diciembre de 2026
+
+- **Docs TRL.** Este [registro del 1 de diciembre](../pendientes/index.md) y las fichas reúnen el inventario de pendientes. Queda conciliar el [PR #86 de CryptoWallet](https://github.com/ratienza/infra-replicant-lab/pull/86) y los [PR #82](https://github.com/ratienza/infra-replicant-lab/pull/82) y [#83](https://github.com/ratienza/infra-replicant-lab/pull/83) de CiclosBTC con las publicaciones posteriores.
+- **Business Hub.** Acceso Google operativo mediante Cloudflare Access. Queda enlazar este registro desde el inventario comercial y resolver la selección de originales de marca en el [PR #16](https://github.com/ratienza/replicant-lab-business/pull/16).
+- **Nexus.** Pendientes el ensayo de recuperación integral, la comprobación de accesos y la revisión de alertas. [Detalle de infraestructura](../pendientes/nexus.md).
+
 Documentación canónica del laboratorio: arquitectura, hosts, red, despliegues, operación, decisiones, pendientes y fichas técnicas de aplicaciones.
 
 ## Accesos

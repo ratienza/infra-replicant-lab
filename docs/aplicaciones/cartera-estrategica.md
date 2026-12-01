@@ -1,5 +1,10 @@
 # Aplicación · Cartera Estratégica
 
+## Pendientes al 1 de diciembre de 2026
+
+- **Decisión de Raúl.** El [PR #41 de rotaciones](https://github.com/ratienza/cartera-estrategica/pull/41) sigue en borrador, pendiente de decisión sobre el plan y sus pesos.
+- **Mejora opcional.** La actualización de Indexa con la aplicación cerrada está pendiente de priorización. Vigilar cambios de esquema de la fuente antes de automatizar. La producción v2.2.1 sigue operativa. [Detalle](../pendientes/cartera-estrategica.md).
+
 ## Acceso vigente · 26/11/2026
 
 Cartera Estratégica adopta la tarjeta de acceso común de Moon Capital, con el infinito oficial

@@ -1,5 +1,9 @@
 # Aplicación · Consumos Cupra
 
+## Pendientes al 1 de diciembre de 2026
+
+Sin entregable abierto identificado en la ficha ni en las incidencias consultadas. Sheets/Apps Script, Gemini y webhooks figuran como mantenimiento operativo de la aplicación de Cloud Run.
+
 Aplicación personal para registrar y analizar consumos de combustible. Fue creada inicialmente con AI Studio y remediada con Codex sin alterar su funcionalidad.
 
 ## Accesos

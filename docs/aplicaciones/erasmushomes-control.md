@@ -8,6 +8,14 @@
 - **Ficha técnica:** [HTML autocontenido](/downloads/apps/erasmushomes-control.html)
 - **Aplicación / producción:** no hay una URL de producto ErasmusHomes desplegada.
 
+## Pendientes
+
+**WK-01 · Supply y validación** (Bloqueado).
+
+La shortlist condicionada es Pula, Barcelona y Lisboa, pero faltan cinco entrevistas reales y una ruta permitida y verificable de matching por ciudad antes de cerrar WK-01 o iniciar producto.
+
+Completar las cinco entrevistas y aclarar permiso o flujo oficial con SCPU, BCU y ULisboa antes de confirmar el piloto.
+
 <div class="eh-dashboard">
 <section class="eh-hero"><p class="eh-kicker">Objetivo diciembre</p><h2>Piloto público durante la semana del 30-11-2026</h2><div class="eh-sync eh-sync--synchronized">Sincronizado</div><dl><dt>SHA ErasmusHomes main</dt><dd><code>d5cabad5a769e8b9bbac8482d8a85910934f6c4c</code></dd><dt>Última sincronización</dt><dd>30-08-2026 14:16</dd></dl><div class="eh-agreed-document"><a href="/downloads/erasmushomes/Roadmap_ErasmusHomes_MVP_Diciembre_2026.pdf" target="_blank" rel="noopener noreferrer">Abrir roadmap acordado (PDF)</a><span><b>Archivo:</b> Roadmap_ErasmusHomes_MVP_Diciembre_2026.pdf</span><span><b>Git:</b> <code>d5cabad5</code> · <a href="https://github.com/ratienza/ErasmusHomes/blob/d5cabad5a769e8b9bbac8482d8a85910934f6c4c/Docs/source/Roadmap_ErasmusHomes_MVP_Diciembre_2026.pdf" target="_blank" rel="noopener noreferrer">ver fuente versionada</a></span><span><b>SHA-256:</b> <code>077afbd06f30723663dfcbf93c966dc8a39005e49865d34542ce0976c91e3c2c</code></span><span><b>Fecha:</b> 23-08-2026</span></div></section>
 <section class="eh-metrics">
