@@ -135,7 +135,7 @@ Docker es el patrón preferido para servicios internos de Nexus cuando encaja, n
 
 ## Estado actual de seguridad externa
 
-**Inventario documentado:** el Tunnel incluye los hostnames iniciales, CryptoWallet, Backups Lab, Moon Capital, la demo RELATICK-CLAUDE, Mailpit, Soporte SH y el Business Hub. Google autentica según la política de cada hostname. Cartera, CryptoWallet, Moon Capital y RELATICK aplican controles propios dentro de la aplicación.
+**Inventario documentado:** el [mapa de Cloudflare](red/cloudflare-tunnel.md#inventario-implantado) incluye las rutas del Business Hub y CiclosBTC. En ambos hostnames, Access autentica con Google y el conector valida el token de la aplicación. Mailpit mantiene su ruta HTTPS temporal para las demos. Cartera, CryptoWallet, Moon Capital y RELATICK aplican controles propios dentro de la aplicación.
 
 **Pendiente operativo general:** validar desde móvil cada aplicación protegida y añadir monitorización/alertas del Tunnel.
 
@@ -145,7 +145,7 @@ La guía operativa y de recuperación está en [Cloudflare Tunnel](red/cloudflar
 
 ## Producción privada CryptoWallet
 
-Nexus ejecuta **CryptoWallet V1.7.7** con origen `8516`, copia privada y previa independiente `8517`. El botón único Bit2Me consulta Wallet/Pro, detecta ingresos externos de EUR y compras USDC/EUR, y reconcilia los traspasos propios sin sumarlos al patrimonio. El coste USD se referencia a BCE para EUR y Kraken USDC/USD para intercambios de BTC con USDC. La app exige confirmación humana y conserva Google OIDC, PIN, Cloudflare, backups y huella financiera. [Ficha vigente](aplicaciones/cryptowallet.md).
+Nexus ejecuta **CryptoWallet V1.7.8** con origen `8516`, copia privada y previa independiente `8517`. El botón único Bit2Me consulta Wallet/Pro, detecta ingresos externos de EUR y compras USDC/EUR, y reconcilia los traspasos propios sin sumarlos al patrimonio. El coste USD se referencia a BCE para EUR y Kraken USDC/USD para intercambios de BTC con USDC. La app exige confirmación humana y conserva Google OIDC, PIN, Cloudflare, backups y huella financiera. [Ficha vigente](aplicaciones/cryptowallet.md).
 
 ## Web comercial pública v1.0 · DigitalOcean (20/10/2026)
 

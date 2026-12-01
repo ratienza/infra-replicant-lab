@@ -85,7 +85,7 @@ catálogos versionados → validación local → rama/PR/checks → main → des
 - El repositorio no contiene claves ni configuración local real; `deploy/local.settings.psd1` está ignorado.
 - La portada pública no solicita contraseña. La autenticación pertenece a cada aplicación enlazada.
 - Nexus es HTTP de LAN; no se declara HTTPS interno.
-- El puerto `8080` está libre y no pertenece a App Launch.
+- App Launch usa el puerto `80` de Nexus. CiclosBTC usa `8080/tcp` dentro de su propia red Docker y el gateway escucha en loopback `8092`.
 - El despliegue público conserva algunos assets PWA históricos no versionados en `/opt/portal/assets`; no intervienen en la portada actual y quedan como deriva a limpiar solo mediante un cambio Git deliberado.
 
 ## Pruebas realizadas
