@@ -169,9 +169,9 @@ Seguimiento y conciliación de inversiones en preventas y nodos. FastAPI, SQLite
 <article class="app-card" markdown>
 ## CiclosBTC
 <p class="app-type">Análisis de Bitcoin · Nexus y DigitalOcean</p>
-Reloj, escenarios, hitos, patrones y estacionalidad de BTC/USD. El panel distingue los cierres diarios del precio intradía y permite comparar hipótesis. La versión 1.1.0 figura bajo la ruta de Launch en Nexus y bajo el portal de DigitalOcean.
+Reloj, escenarios, hitos, patrones y estacionalidad de BTC/USD. El panel distingue los cierres diarios del precio intradía y permite comparar hipótesis. La versión 1.1.0 dispone de un servicio independiente en Nexus y de una entrada en DigitalOcean.
 
-<p class="app-accesses"><a href="../downloads/apps/btc-cycle-lab.html">Ficha técnica</a> · <a href="btc-cycle-lab/">Documentación</a> · <a href="https://launch.thereplicantlab.com/btc-cycle-lab/">Nexus</a> · <a href="https://app.raulatienza.com/btc-cycle-lab/">DigitalOcean</a></p>
+<p class="app-accesses"><a href="../downloads/apps/btc-cycle-lab.html">Ficha técnica</a> · <a href="btc-cycle-lab/">Documentación</a> · <a href="https://ciclos.thereplicantlab.com/">Nexus</a> · <a href="https://app.raulatienza.com/btc-cycle-lab/">DigitalOcean</a></p>
 </article>
 </div>
 

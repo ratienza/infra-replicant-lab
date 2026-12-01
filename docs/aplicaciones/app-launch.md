@@ -25,7 +25,7 @@ Aquella validación se realizó el **29/08/2026**. GitHub y el checkout local co
 
 ## Catálogos · contraste del 30/11/2026
 
-Nexus sirve 14 tarjetas. Replicant Lab y el panel ErasmusHomes abren la documentación interna. Cartera Estratégica, CryptoWallet, Backups Lab, Moon Capital y RELATICK-CLAUDE abren sus accesos protegidos. CiclosBTC usa `/btc-cycle-lab/` en Launch. Control de Red, Pádel, Salones, Consumos Cupra, CV y PulaHomes completan el catálogo Nexus.
+Nexus sirve 14 tarjetas. Replicant Lab y el panel ErasmusHomes abren la documentación interna. Cartera Estratégica, CryptoWallet, Backups Lab, Moon Capital y RELATICK-CLAUDE abren sus accesos protegidos. La tarjeta de Nexus abre [CiclosBTC](https://ciclos.thereplicantlab.com/). La ruta histórica `/btc-cycle-lab/` redirige al dominio dedicado. Control de Red, Pádel, Salones, Consumos Cupra, CV y PulaHomes completan el catálogo Nexus.
 
 El [catálogo versionado para DigitalOcean](https://github.com/ratienza/Apps_Lauch/blob/main/catalogs/public.json) incluye Pádel, Consumos, Salones, CV, PulaHomes y CiclosBTC. Se comprobaron las dos rutas de CiclosBTC y la tarjeta RELATICK en el catálogo servido de Nexus. [Índice técnico y fichas](index.md).
 

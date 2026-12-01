@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es" class="app-portable" data-portable="ready" data-source-fingerprint="c475c4a5ec8dca005958b7edcb33ee10fcef0ee4c0dbbe00bd6ff930b260b9eb">
+<html lang="es" class="app-portable" data-portable="ready" data-source-fingerprint="ae4dd74f04eefff1020a710cd85fd1c956a9741c9b5c9a8e2da7e37b45ab1d07">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="generator" content="Replicant documentation pipeline 4">
-  <meta name="source-fingerprint" content="sha256:c475c4a5ec8dca005958b7edcb33ee10fcef0ee4c0dbbe00bd6ff930b260b9eb">
-  <title>CiclosBTC · Ficha técnica · c475c4a5ec8d</title>
+  <meta name="source-fingerprint" content="sha256:ae4dd74f04eefff1020a710cd85fd1c956a9741c9b5c9a8e2da7e37b45ab1d07">
+  <title>CiclosBTC · Ficha técnica · ae4dd74f04ee</title>
   <style>:root {
   color-scheme: light;
   --ink: #172b3a;
@@ -161,7 +161,7 @@ tr:nth-child(even) td { background: #fafcfd; }
     <p class="eyebrow">REPLICANT LAB · FICHA TÉCNICA DERIVADA DE MKDOCS</p>
     <h1>CiclosBTC</h1>
     <p class="lead">Arquitectura, despliegue, operación, seguridad y evidencia auditada.</p>
-    <dl class="build-meta"><dt>Fuente</dt><dd>aplicaciones/btc-cycle-lab.md</dd><dt>Versión reproducible</dt><dd>sha256:c475c4a5ec8dca005958b7edcb33ee10fcef0ee4c0dbbe00bd6ff930b260b9eb</dd></dl>
+    <dl class="build-meta"><dt>Fuente</dt><dd>aplicaciones/btc-cycle-lab.md</dd><dt>Versión reproducible</dt><dd>sha256:ae4dd74f04eefff1020a710cd85fd1c956a9741c9b5c9a8e2da7e37b45ab1d07</dd></dl>
   </header>
   <main class="portable-main">
     <section class="doc-page is-active" data-source="aplicaciones/btc-cycle-lab.md">
@@ -190,7 +190,7 @@ tr:nth-child(even) td { background: #fafcfd; }
 </tr>
 <tr>
 <td>Acceso Nexus</td>
-<td><a href="https://launch.thereplicantlab.com/btc-cycle-lab/">CiclosBTC en Launch</a></td>
+<td><a href="https://ciclos.thereplicantlab.com/">CiclosBTC · HTTPS protegido</a></td>
 </tr>
 <tr>
 <td>Acceso DigitalOcean</td>
@@ -199,7 +199,42 @@ tr:nth-child(even) td { background: #fafcfd; }
 </tbody>
 </table>
 <h2 id="p1-accesos">Accesos</h2>
-<p>Los dos catálogos <a href="https://github.com/ratienza/Apps_Lauch/tree/ab0abfd141c6ae730bdef8e83a5085273afdaa7b/catalogs">versionados en Launch</a> incluyen la aplicación. Nexus usa una ruta bajo el hostname de Launch y DigitalOcean usa su propio portal. Ambas rutas respondieron HTTP 200 el 30/11/2026. En Nexus, el contenedor <code>ciclosbtc:1.1.0-25aca09</code> expone <code>8080/tcp</code> en la red Docker y el proxy de Launch sirve <code>/btc-cycle-lab/</code>. El estado de la integración Claude y la revisión exacta en DigitalOcean quedan por verificar.</p>
+<p><a href="https://launch.thereplicantlab.com/">Launch Nexus</a> abre el servicio dedicado. La ruta anterior bajo Launch redirige al dominio nuevo. El acceso HTTPS usa Google, la lista de usuarios autorizados de Launch y la validación del token en el túnel. La entrada de DigitalOcean conserva su enlace propio.</p>
+<table>
+<thead>
+<tr>
+<th>Componente Nexus</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origen de Cloudflare</td>
+<td><code>http://127.0.0.1:8092</code></td>
+</tr>
+<tr>
+<td>Proyecto Compose</td>
+<td><code>/opt/apps/ciclosbtc/runtime/compose.yml</code></td>
+</tr>
+<tr>
+<td>Aplicación</td>
+<td><code>ciclosbtc-app</code> · imagen <code>ciclosbtc:1.1.0-25aca09</code> · Node.js <code>8080/tcp</code> en la red privada <code>ciclosbtc_default</code></td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td><code>ciclosbtc-gateway</code> · Nginx · sirve inicio, estado, consultas de Claude y salud</td>
+</tr>
+<tr>
+<td>Persistencia</td>
+<td>Volumen Docker <code>ciclosbtc-data</code> montado en <code>/app/data</code></td>
+</tr>
+<tr>
+<td>Copia previa</td>
+<td><code>runtime/backups/pre-separacion-*.tar.gz</code> · archivo comprobado antes de iniciar la nueva instancia</td>
+</tr>
+</tbody>
+</table>
+<p>Se verificaron la página autenticada, el estado del origen y el acceso anónimo a la pantalla de autenticación. La prueba de publicación no generó consultas de pago a Claude. La revisión exacta de DigitalOcean se comprueba por separado.</p>
 <h2 id="p1-datos-y-operacion">Datos y operación</h2>
 <ul>
 <li>Kraken y Coinbase aportan los cierres BTC/USD. El precio intradía se presenta por separado. La aplicación distingue huecos, cierres y precio reciente en <code>/healthz</code>.</li>
@@ -211,7 +246,7 @@ tr:nth-child(even) td { background: #fafcfd; }
 <p><a href="https://github.com/ratienza/ciclosbtc/blob/main/README.md">README y pruebas</a> · <a href="https://docs.thereplicantlab.com/downloads/apps/btc-cycle-lab.html">Ficha HTML</a> · <a href="https://docs.thereplicantlab.com/downloads/apps/btc-cycle-lab.pdf">Ficha PDF</a></p></div>
     </section>
   </main>
-  <footer class="document-footer">Generado desde la fuente Markdown canónica · sha256:c475c4a5ec8dca005958b7edcb33ee10fcef0ee4c0dbbe00bd6ff930b260b9eb</footer>
+  <footer class="document-footer">Generado desde la fuente Markdown canónica · sha256:ae4dd74f04eefff1020a710cd85fd1c956a9741c9b5c9a8e2da7e37b45ab1d07</footer>
 
 </body>
 </html>

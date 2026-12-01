@@ -137,7 +137,7 @@ Los estados distinguen entre contenido **implementado en Git**, **probado localm
 
 ## Aplicaciones y accesos
 
-El [catálogo de aplicaciones](aplicaciones/index.md) reúne accesos, fichas técnicas y descargas. El [inventario de Cloudflare](red/cloudflare-tunnel.md#inventario-implantado) recoge los hostnames y el tráfico hacia Nexus. CiclosBTC está disponible como ruta de Launch en Nexus y en DigitalOcean. RELATICK-CLAUDE conserva la demo congelada y sus manuales.
+El [catálogo de aplicaciones](aplicaciones/index.md) reúne accesos, fichas técnicas y descargas. El [inventario de Cloudflare](red/cloudflare-tunnel.md#inventario-implantado) recoge los hostnames y el tráfico hacia Nexus. CiclosBTC abre su [servicio independiente en Nexus](https://ciclos.thereplicantlab.com/) y conserva el acceso de DigitalOcean. RELATICK-CLAUDE conserva la demo congelada y sus manuales.
 
 [Actualización del inventario · 30/11/2026](cambios/2026-11-30.md).
 

@@ -14,7 +14,7 @@
 
 ## Aplicaciones observadas · 30/11/2026
 
-Además de los servicios de la tabla, CiclosBTC ejecuta `ciclosbtc:1.1.0-25aca09` y responde por la ruta de Launch. Las previas de Cartera, CryptoWallet y la réplica de Relatick son entornos separados. La réplica de Relatick está ligada a loopback (`8190`); su presencia no cambia la demo protegida (`8088`). [Catálogo completo](../aplicaciones/index.md).
+Además de los servicios de la tabla, CiclosBTC ejecuta `ciclosbtc:1.1.0-25aca09` en su propia red Docker y responde en `ciclos.thereplicantlab.com` a través del puerto loopback `8092`. Las previas de Cartera, CryptoWallet y la réplica de Relatick son entornos separados. La réplica de Relatick está ligada a loopback (`8190`); su presencia no cambia la demo protegida (`8088`). [Catálogo completo](../aplicaciones/index.md).
 
 ## Software base
 
@@ -57,6 +57,7 @@ Además de los servicios de la tabla, CiclosBTC ejecuta `ciclosbtc:1.1.0-25aca09
 | `8088/tcp` | RELATICK-CLAUDE · demo congelada | LAN, loopback y acceso exterior por Tunnel |
 | `8089/tcp` | RELATICK · Mailpit | LAN, loopback y Tunnel |
 | `8091/tcp` | Business Hub privado | Loopback y Tunnel con validación Access |
+| `8092/tcp` | CiclosBTC · gateway | Loopback y Tunnel con validación Access |
 | `8190/tcp` | Soporte SH · réplica Relatick | Loopback y Tunnel |
 | `8516/tcp` | CryptoWallet · producción privada | localhost; Tunnel |
 | `8517/tcp` | CryptoWallet · previa independiente | localhost; Tunnel |
