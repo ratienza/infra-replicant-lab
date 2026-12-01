@@ -1,5 +1,11 @@
 # Aplicación · CryptoWallet
 
+## Pendientes al 1 de diciembre de 2026
+
+- **Validación del titular.** El último traspaso contable deja un depósito externo y una compra pendientes de confirmación. Comprobar su estado actual en el Logbook privado antes de cerrar ambas.
+- **Producto.** Sigue abierta la [simplificación del dashboard #2](https://github.com/ratienza/cryptowallet/issues/2). La importación CSV/Excel y la evolución de conciliación están en el backlog V2.
+- **Publicación.** v1.7.8 y el acceso del 26 de noviembre están desplegados. Queda completar el enlace secundario a esta ficha en Launch. [Detalle contable](../pendientes/cryptowallet.md).
+
 ## Acceso vigente · 26/11/2026
 
 CryptoWallet adopta la tarjeta de acceso común de Moon Capital, con el infinito oficial

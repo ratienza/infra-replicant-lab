@@ -1,5 +1,10 @@
 # Aplicación · Web corporativa TRL
 
+## Pendientes al 1 de diciembre de 2026
+
+- **Formulario móvil.** v1.1.3 corrigió el falso éxito y está publicada. Queda repetir desde el móvil de Raúl y verificar referencia, registro, aviso original y resumen. [Evidencia de la release](https://github.com/ratienza/replicant-lab-business/blob/main/docs/06-web/releases/v1.1.3-contacto-movil/README.md).
+- **Backlog vigente.** [#86 DKIM/DMARC](https://github.com/ratienza/replicant-lab-business/issues/86), [#85 alertas y casos fuera del catálogo](https://github.com/ratienza/replicant-lab-business/issues/85), [#84 consulta privada](https://github.com/ratienza/replicant-lab-business/issues/84), [#76 revisión RGPD/LSSI](https://github.com/ratienza/replicant-lab-business/issues/76), [#77 asesor reutilizable](https://github.com/ratienza/replicant-lab-business/issues/77) y [#75 contexto por empresa](https://github.com/ratienza/replicant-lab-business/issues/75). Contrastar el #85 con lo incluido en v1.1.2.
+
 Ficha técnica y funcional del sitio público y su sistema comercial. **Corte documental: 31/10/2026.** Se diferencia de Replicant Lab/MkDocs, que sirve esta documentación, y del Business Hub privado.
 
 ## Accesos

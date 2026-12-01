@@ -1,5 +1,10 @@
 # Moon Capital · Preventas y nodos
 
+## Pendientes al 1 de diciembre de 2026
+
+- **Validación de datos.** La última auditoría deja el importe reclamable de CHIRP por confirmar con evidencia del proveedor.
+- **Copias confirmadas.** La programación diaria de Backups Lab está activa a las 03:00. La copia del 1 de diciembre figura como verificada. La recuperación aislada del alta consta en el [PR #37 de Backups Lab](https://github.com/ratienza/backups-lab/pull/37).
+
 ## Acceso vigente · 26/11/2026
 
 Moon Capital adopta la tarjeta de acceso común de Moon Capital, con el infinito oficial

@@ -1,5 +1,13 @@
 # RELATICK-CLAUDE
 
+## Pendientes al 1 de diciembre de 2026
+
+**Demo RELATICK-CLAUDE · decisión de publicación.** La imagen congelada `1add8a6` sigue activa. Los cambios de seguridad `9e42a6a` y `7f54eb8` ya están en Git. Después de las demos, queda decidir la ventana para reconstruir y validar acceso, correo y manuales. [Progreso de la demo](https://github.com/ratienza/RELATICK-CLAUDE/blob/main/docs/PROGRESO.md).
+
+**RELATICK-SH · piloto.** Réplica sana en `8994e21`. ENC-024 acredita las pruebas de instalación, actualización, copia y restauración en réplica. Falta el acta de la prueba local con Windows/WSL2. El hito del 3 de diciembre incluye el kit Windows de ENC-028. Quedan por validar el correo al técnico (ENC-025), el rol Owner (ENC-026) y la marca por organización (ENC-027). Linux va después, y el alojamiento aislado de varios clientes está previsto para enero. [Encargos SH](https://github.com/ratienza/RELATICK-SH/tree/produccion-base/docs/encargos).
+
+**RELATICK-WORK · aceptación funcional.** WO-008 (Kanban, adjuntos y conversaciones) está disponible en `feat/wo-008-kanban`. Queda validar la estructura de prueba, el alta de solicitantes, las dos invitaciones IT vía Mailpit y el ciclo del ticket. Después están previstos informes, listados, exportación y ensayo de recuperación. [Traspaso WORK](https://github.com/ratienza/RELATICK-WORK/blob/feat/wo-008-kanban/docs/HANDOFF.md).
+
 Plataforma de soporte para organizaciones con varias sedes, departamentos y servicios configurables. Centraliza incidencias, trabajo por zona, supervisión, estadísticas e informes.
 
 ## Accesos

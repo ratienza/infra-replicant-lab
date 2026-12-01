@@ -1,5 +1,10 @@
 # Reserva-Pistas-UTP
 
+## Pendientes al 1 de diciembre de 2026
+
+- **Nexus.** Sigue en `8cad296`, con la identidad TRL aplicada. El centrado de la cabecera ya está en Git. Falta publicar y comprobar la plantilla en Nexus. [Incidencia #10](https://github.com/ratienza/Reserva-Pistas-UTP/issues/10).
+- **DigitalOcean.** Verificar con sesión autorizada el estado de la identidad TRL, publicarla si falta y aportar evidencia. [Incidencia #8](https://github.com/ratienza/Reserva-Pistas-UTP/issues/8).
+
 Ficha de infraestructura y operación de la aplicación de reservas de pádel de Torre de Porta-Coeli. La documentación funcional y de desarrollo permanece en `ratienza/Reserva-Pistas-UTP`; esta página registra el montaje real en Raul Lab y producción.
 
 ## Accesos

@@ -1,5 +1,11 @@
 # CiclosBTC
 
+## Pendientes al 1 de diciembre de 2026
+
+- **Copias.** El adaptador de Backups Lab sigue registrado, con la programación desactivada. La última copia verificada es del 8 de noviembre, anterior al traslado al servicio independiente. Queda adaptar la captura al volumen vigente, verificar una restauración aislada y programar la copia con el alcance validado. [Backups Lab](backups-lab.md#pendientes-al-1-de-diciembre-de-2026).
+- **Asesor Anthropic.** El origen responde con datos al día y `ai:false`. Queda decidir si se habilita y, en ese caso, validar la función.
+- **DigitalOcean.** Queda verificar su revisión publicada por separado. El corte en Nexus y la redirección de la ruta anterior están cerrados. [Publicación del enlace Nexus](https://github.com/ratienza/Apps_Lauch/pull/37).
+
 Laboratorio de análisis de ciclos de Bitcoin. Reúne reloj de ciclo, proyecciones, hitos, simulador, comparación de ciclos, patrones y estacionalidad de BTC/USD.
 
 | Campo | Valor |

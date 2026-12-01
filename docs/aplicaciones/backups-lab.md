@@ -1,5 +1,13 @@
 # Aplicación · Backups Lab
 
+## Pendientes al 1 de diciembre de 2026
+
+En Nexus, v1.1.10 muestra 13 entradas registradas y ocho programaciones activas. Moon Capital y `relatick-pruebas` tienen copia verificada del 1 de diciembre a las 03:00 (hora peninsular).
+
+- **Prioridad operativa.** La copia automática de CiclosBTC está desactivada. Validar el adaptador contra el volumen nuevo del microservicio, obtener una copia verificada y ensayar la recuperación aislada antes de programarla. [CiclosBTC](btc-cycle-lab.md#pendientes-al-1-de-diciembre-de-2026).
+- **Cobertura.** La evidencia de la demo de RELATICK corresponde a `relatick-pruebas`. Documentar por separado la recuperación con el mecanismo propio de la réplica SH.
+- **V2.** Siguen abiertos la restauración in situ, fuentes externas, cifrado/custodia, informes, reintentos y recuperación integral de Nexus. [Backlog V2](../pendientes/backups-drive.md).
+
 ## Estado observado · 30/11/2026
 
 El checkout de Nexus está en [`d2fb62a`](https://github.com/ratienza/backups-lab/commit/d2fb62a97) y los contenedores sirven imágenes locales. El historial incorpora el alta auditada desde el descubrimiento, el tratamiento de checkouts auxiliares y los nuevos horarios desactivados por defecto. La detección de una app, su alta y una copia con recuperación verificada son estados distintos. La cobertura y los horarios efectivos se consultan en el [panel privado](https://backups.thereplicantlab.com/).

@@ -1,5 +1,9 @@
 # PULA
 
+## Pendientes al 1 de diciembre de 2026
+
+Quedan el control de acceso de la API, la validación de destinos de salida, la separación de contactos y estado operativo, y la corrección de confirmaciones de envío falsas. Añadir pruebas reproducibles y CI. Antes de promover o trasladar el POC, documentar persistencia, salud, copia y reversión. [Detalle del POC](../pendientes/pula.md).
+
 Auditoría técnica y manual funcional de `ratienza/Pula`. **PULA es exclusivamente una POC privada para localizar y gestionar apartamentos de la web oficial SCPU en Pula, Croacia.** Su finalidad actual es ayudar en una búsqueda familiar concreta; no es ErasmusHomes ni una plataforma paneuropea.
 
 ## Accesos

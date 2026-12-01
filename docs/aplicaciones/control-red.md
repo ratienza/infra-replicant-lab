@@ -1,5 +1,9 @@
 # Aplicación · Control de Red
 
+## Pendientes al 1 de diciembre de 2026
+
+Separar inventarios y snapshots operativos del código, incorporar ejemplos anonimizados y documentar copia y recuperación antes de mover el inventario. Nexus sirve la demostración de solo lectura y el panel operativo es local. [Detalle](../pendientes/control-red.md).
+
 Panel PowerShell para inventariar, nombrar y revisar dispositivos de la red local desde Replicant/Windows.
 
 ## Accesos

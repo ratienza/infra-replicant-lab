@@ -1,5 +1,9 @@
 # Aplicación · Salones AV
 
+## Pendientes al 1 de diciembre de 2026
+
+Sin entregable abierto identificado en la ficha ni en las incidencias consultadas. Pantalla Doble, diagnósticos, mapas, menús y la guía de atril están documentados en la entrega.
+
 Documentación operativa audiovisual interna para el personal del SH Valencia Palace: panel, pantallas LED, traslado, conexión de cliente, sonido, música ambiental, streaming, mapas PL1/PL6, sincronización de micrófonos y diagnóstico guiado.
 
 ## Accesos
