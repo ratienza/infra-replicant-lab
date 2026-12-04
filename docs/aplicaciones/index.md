@@ -52,7 +52,7 @@ Panel derivado del roadmap canónico de ErasmusHomes. Resume progreso, prioridad
 <article class="app-card" markdown>
 ## Salones AV
 <p class="app-type">Guía operativa</p>
-Guía audiovisual para los salones del Valencia Palace. Reúne procedimientos, conexiones, sonido y mapas de apoyo para la operación diaria.
+Guía audiovisual para los salones del Valencia Palace. Incluye Videoconferencia de Sala de Juntas con ayuda interactiva y manual PDF, Pantalla Doble, sonido, conexiones, diagnósticos y mapas.
 
 <dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>HTML, Nginx</dd><dt>Repositorio</dt><dd><code>ratienza/salones-av-valencia-palace</code></dd><dt>Deploy</dt><dd>Docker Compose</dd><dt>Runtime</dt><dd>Nexus · <code>8081</code></dd><dt>Estado</dt><dd>Cerrado / operativo</dd><dt>URL</dt><dd><a href="http://192.168.18.220:8081/">Nexus</a></dd></dl>
 
