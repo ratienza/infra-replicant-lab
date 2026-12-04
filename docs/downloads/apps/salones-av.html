@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es" class="app-portable" data-portable="ready" data-source-fingerprint="4069b6c29c1c68d2b303236f15b7d4600171f2fe1e3f5864a1e7c8be1ad6aef8">
+<html lang="es" class="app-portable" data-portable="ready" data-source-fingerprint="cf7c912800cc3d4343e18c8ccdf316474fede3473b9d376483cf1a9786fc2fb2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="generator" content="Replicant documentation pipeline 4">
-  <meta name="source-fingerprint" content="sha256:4069b6c29c1c68d2b303236f15b7d4600171f2fe1e3f5864a1e7c8be1ad6aef8">
-  <title>Salones AV · Ficha técnica · 4069b6c29c1c</title>
+  <meta name="source-fingerprint" content="sha256:cf7c912800cc3d4343e18c8ccdf316474fede3473b9d376483cf1a9786fc2fb2">
+  <title>Salones AV · Ficha técnica · cf7c912800cc</title>
   <style>:root {
   color-scheme: light;
   --ink: #172b3a;
@@ -161,13 +161,42 @@ tr:nth-child(even) td { background: #fafcfd; }
     <p class="eyebrow">REPLICANT LAB · FICHA TÉCNICA DERIVADA DE MKDOCS</p>
     <h1>Salones AV</h1>
     <p class="lead">Arquitectura, despliegue, operación, seguridad y evidencia auditada.</p>
-    <dl class="build-meta"><dt>Fuente</dt><dd>aplicaciones/salones-av.md</dd><dt>Versión reproducible</dt><dd>sha256:4069b6c29c1c68d2b303236f15b7d4600171f2fe1e3f5864a1e7c8be1ad6aef8</dd></dl>
+    <dl class="build-meta"><dt>Fuente</dt><dd>aplicaciones/salones-av.md</dd><dt>Versión reproducible</dt><dd>sha256:cf7c912800cc3d4343e18c8ccdf316474fede3473b9d376483cf1a9786fc2fb2</dd></dl>
   </header>
   <main class="portable-main">
     <section class="doc-page is-active" data-source="aplicaciones/salones-av.md">
       <p class="source-path">aplicaciones/salones-av.md</p>
       <div class="doc-content"><h1 id="p1-aplicacion-salones-av">Aplicación · Salones AV</h1>
-<h2 id="p1-pendientes-al-1-de-diciembre-de-2026">Pendientes al 1 de diciembre de 2026</h2>
+<h2 id="p1-version-publicada-el-4-de-diciembre-de-2026">Versión publicada el 4 de diciembre de 2026</h2>
+<p>La revisión <a href="https://github.com/ratienza/salones-av-valencia-palace/commit/a920e0e45ffd9b709720dcb81f5c32c0c66ac599"><code>a920e0e</code></a> añade <strong>Videoconferencia</strong> después de Sonido. La guía de Sala de Juntas cubre preparación, equipo, cámara y botonera, portátiles, preguntas frecuentes y diagnóstico de incidencias. Incluye la descarga del manual PDF de seis páginas. Esta promoción incorpora también Pantalla Doble y las actualizaciones intermedias de diagnósticos, mapas y navegación.</p>
+<table>
+<thead>
+<tr>
+<th>Entorno</th>
+<th>Videoconferencia</th>
+<th>Manual de Sala de Juntas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nexus · Cloudflare Access</td>
+<td><a href="https://salones.thereplicantlab.com/videoconferencia.html">Abrir guía</a></td>
+<td><a href="https://salones.thereplicantlab.com/output/pdf/Manual_Videoconferencia_Sala_de_Juntas_SH_Valencia_Palace.pdf">PDF</a></td>
+</tr>
+<tr>
+<td>DigitalOcean · autenticación HTTP</td>
+<td><a href="https://app.raulatienza.com/salones/videoconferencia.html">Abrir guía</a></td>
+<td><a href="https://app.raulatienza.com/salones/output/pdf/Manual_Videoconferencia_Sala_de_Juntas_SH_Valencia_Palace.pdf">PDF</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Nexus:</strong> avance rápido de <code>main</code> sobre el montaje de solo lectura y comprobación HTTP de los 59 archivos contra Git. En escritorio y móvil se probaron navegación, imágenes, preguntas, diagnóstico y descarga. El acceso HTTPS anónimo recibió la redirección de Cloudflare Access.</li>
+<li><strong>DigitalOcean:</strong> bundle verificado, release estática de 59 archivos y activación mediante <code>/opt/salones</code>. Se cotejó el contenido con Git, se probaron portada, Videoconferencia, Pantalla Doble y PDF en Nginx local y se confirmó HTTP 401 anónimo en sus rutas HTTPS.</li>
+<li><strong>PDF:</strong> 3.570.333 bytes y SHA-256 <code>1398ec116ceb9243043662016f87055267ee8b251e1c4bae1f764a8b3da6a349</code> en los dos orígenes.</li>
+<li><strong>Reversión:</strong> revisión previa <code>21cf9270aadeede9a9171e4cfb7ce32217b87317</code> en Git. La release anterior permanece en <code>/opt/salones-releases/</code> y puede activarse con <code>scripts/deploy-static.py --rollback 21cf9270aadeede9a9171e4cfb7ce32217b87317</code>.</li>
+</ul>
+<h2 id="p1-pendientes-al-1-de-diciembre-de-2026-registro-historico">Pendientes al 1 de diciembre de 2026 · registro histórico</h2>
 <p>Sin entregable abierto identificado en la ficha ni en las incidencias consultadas. Pantalla Doble, diagnósticos, mapas, menús y la guía de atril están documentados en la entrega.</p>
 <p>Documentación operativa audiovisual interna para el personal del SH Valencia Palace: panel, pantallas LED, traslado, conexión de cliente, sonido, música ambiental, streaming, mapas PL1/PL6, sincronización de micrófonos y diagnóstico guiado.</p>
 <h2 id="p1-accesos">Accesos</h2>
@@ -193,7 +222,7 @@ tr:nth-child(even) td { background: #fafcfd; }
 </tr>
 <tr>
 <td>Rama / SHA</td>
-<td>main · b88de54a1fe1c42d359fd7dd83b2048ca7d86bb2</td>
+<td>main · a920e0e45ffd9b709720dcb81f5c32c0c66ac599</td>
 <td>Mismo SHA</td>
 </tr>
 <tr>
@@ -231,7 +260,7 @@ tr:nth-child(even) td { background: #fafcfd; }
 <p>DigitalOcean recibe un bundle Git completo y verificado del main canónico. Un script extrae solo proyecto_html, crea una release con manifiesto SHA-256 y activa la release. Se conservan la copia anterior y las releases previas para rollback. Credenciales, certificados y configuración Nginx permanecen fuera de Git.</p>
 <h2 id="p1-compose-y-bind-mounts">Compose y bind mounts</h2>
 <p>La deriva histórica permanece resuelta. Compose publica únicamente en la IP LAN de Nexus y monta ./proyecto_html:/usr/share/nginx/html:ro. El mount no oculta código incluido en una imagen propia: nginx:alpine aporta el servidor y Git aporta deliberadamente todo el contenido estático.</p>
-<h2 id="p1-validacion-del-05092026">Validación del 05/09/2026</h2>
+<h2 id="p1-validacion-del-05092026-registro-historico">Validación del 05/09/2026 · registro histórico</h2>
 <ul>
 <li>GitHub, Replicant, Nexus y el checkout de DigitalOcean quedaron en b88de54a1fe1c42d359fd7dd83b2048ca7d86bb2.</li>
 <li>Los 42 blobs publicables de Git, Nexus y DigitalOcean compartieron el mismo hash agregado.</li>
@@ -248,10 +277,10 @@ tr:nth-child(even) td { background: #fafcfd; }
 <h2 id="p1-alcance-de-esta-ficha">Alcance de esta ficha</h2>
 <p>La documentación funcional y los procedimientos detallados permanecen en el repositorio de la aplicación.</p>
 <h2 id="p1-acceso-externo-y-seguridad">Acceso externo y seguridad</h2>
-<p>El acceso LAN actual permanece en <a href="http://192.168.18.220:8081">http://192.168.18.220:8081</a>. El hostname externo <a href="https://salones.thereplicantlab.com">https://salones.thereplicantlab.com</a> está implantado mediante el Tunnel <code>replicant-launch</code> hacia ese origen Nexus y protegido por Cloudflare Access + Google con una política independiente. La publicación actual de producción en DigitalOcean no se modifica.</p></div>
+<p>El acceso LAN actual permanece en <a href="http://192.168.18.220:8081">http://192.168.18.220:8081</a>. El hostname externo <a href="https://salones.thereplicantlab.com">https://salones.thereplicantlab.com</a> está implantado mediante el Tunnel <code>replicant-launch</code> hacia ese origen Nexus y protegido por Cloudflare Access + Google con una política independiente. DigitalOcean tiene su acceso independiente en <code>/salones/</code> con autenticación HTTP.</p></div>
     </section>
   </main>
-  <footer class="document-footer">Generado desde la fuente Markdown canónica · sha256:4069b6c29c1c68d2b303236f15b7d4600171f2fe1e3f5864a1e7c8be1ad6aef8</footer>
+  <footer class="document-footer">Generado desde la fuente Markdown canónica · sha256:cf7c912800cc3d4343e18c8ccdf316474fede3473b9d376483cf1a9786fc2fb2</footer>
 
 </body>
 </html>

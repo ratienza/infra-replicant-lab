@@ -1,5 +1,7 @@
 # Change Log
 
+- [4 de diciembre de 2026 · Salones AV y Videoconferencia](2026-12-04.md)
+
 - [1 de diciembre de 2026 · pendientes por aplicación](2026-12-01.md)
 
 - [30 de noviembre de 2026 · inventario de aplicaciones y accesos](2026-11-30.md)

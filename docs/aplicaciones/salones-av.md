@@ -1,6 +1,20 @@
 # Aplicación · Salones AV
 
-## Pendientes al 1 de diciembre de 2026
+## Versión publicada el 4 de diciembre de 2026
+
+La revisión [`a920e0e`](https://github.com/ratienza/salones-av-valencia-palace/commit/a920e0e45ffd9b709720dcb81f5c32c0c66ac599) añade **Videoconferencia** después de Sonido. La guía de Sala de Juntas cubre preparación, equipo, cámara y botonera, portátiles, preguntas frecuentes y diagnóstico de incidencias. Incluye la descarga del manual PDF de seis páginas. Esta promoción incorpora también Pantalla Doble y las actualizaciones intermedias de diagnósticos, mapas y navegación.
+
+| Entorno | Videoconferencia | Manual de Sala de Juntas |
+|---|---|---|
+| Nexus · Cloudflare Access | [Abrir guía](https://salones.thereplicantlab.com/videoconferencia.html) | [PDF](https://salones.thereplicantlab.com/output/pdf/Manual_Videoconferencia_Sala_de_Juntas_SH_Valencia_Palace.pdf) |
+| DigitalOcean · autenticación HTTP | [Abrir guía](https://app.raulatienza.com/salones/videoconferencia.html) | [PDF](https://app.raulatienza.com/salones/output/pdf/Manual_Videoconferencia_Sala_de_Juntas_SH_Valencia_Palace.pdf) |
+
+- **Nexus:** avance rápido de `main` sobre el montaje de solo lectura y comprobación HTTP de los 59 archivos contra Git. En escritorio y móvil se probaron navegación, imágenes, preguntas, diagnóstico y descarga. El acceso HTTPS anónimo recibió la redirección de Cloudflare Access.
+- **DigitalOcean:** bundle verificado, release estática de 59 archivos y activación mediante `/opt/salones`. Se cotejó el contenido con Git, se probaron portada, Videoconferencia, Pantalla Doble y PDF en Nginx local y se confirmó HTTP 401 anónimo en sus rutas HTTPS.
+- **PDF:** 3.570.333 bytes y SHA-256 `1398ec116ceb9243043662016f87055267ee8b251e1c4bae1f764a8b3da6a349` en los dos orígenes.
+- **Reversión:** revisión previa `21cf9270aadeede9a9171e4cfb7ce32217b87317` en Git. La release anterior permanece en `/opt/salones-releases/` y puede activarse con `scripts/deploy-static.py --rollback 21cf9270aadeede9a9171e4cfb7ce32217b87317`.
+
+## Pendientes al 1 de diciembre de 2026 · registro histórico
 
 Sin entregable abierto identificado en la ficha ni en las incidencias consultadas. Pantalla Doble, diagnósticos, mapas, menús y la guía de atril están documentados en la entrega.
 
@@ -17,7 +31,7 @@ Documentación operativa audiovisual interna para el personal del SH Valencia Pa
 | Campo | Nexus | DigitalOcean |
 |---|---|---|
 | Repo | ratienza/salones-av-valencia-palace | Mismo repositorio privado |
-| Rama / SHA | main · b88de54a1fe1c42d359fd7dd83b2048ca7d86bb2 | Mismo SHA |
+| Rama / SHA | main · a920e0e45ffd9b709720dcb81f5c32c0c66ac599 | Mismo SHA |
 | Runtime | Contenedor salones-av, imagen nginx:alpine | Nginx del host |
 | Publicación | 192.168.18.220:8081 → 80/tcp | /salones/ sobre HTTPS y autenticación |
 | Contenido | proyecto_html por bind mount de solo lectura | Release estática extraída únicamente de proyecto_html |
@@ -40,7 +54,7 @@ DigitalOcean recibe un bundle Git completo y verificado del main canónico. Un s
 
 La deriva histórica permanece resuelta. Compose publica únicamente en la IP LAN de Nexus y monta ./proyecto_html:/usr/share/nginx/html:ro. El mount no oculta código incluido en una imagen propia: nginx:alpine aporta el servidor y Git aporta deliberadamente todo el contenido estático.
 
-## Validación del 05/09/2026
+## Validación del 05/09/2026 · registro histórico
 
 - GitHub, Replicant, Nexus y el checkout de DigitalOcean quedaron en b88de54a1fe1c42d359fd7dd83b2048ca7d86bb2.
 - Los 42 blobs publicables de Git, Nexus y DigitalOcean compartieron el mismo hash agregado.
@@ -62,4 +76,4 @@ La documentación funcional y los procedimientos detallados permanecen en el rep
 
 ## Acceso externo y seguridad
 
-El acceso LAN actual permanece en [http://192.168.18.220:8081](http://192.168.18.220:8081). El hostname externo [https://salones.thereplicantlab.com](https://salones.thereplicantlab.com) está implantado mediante el Tunnel `replicant-launch` hacia ese origen Nexus y protegido por Cloudflare Access + Google con una política independiente. La publicación actual de producción en DigitalOcean no se modifica.
+El acceso LAN actual permanece en [http://192.168.18.220:8081](http://192.168.18.220:8081). El hostname externo [https://salones.thereplicantlab.com](https://salones.thereplicantlab.com) está implantado mediante el Tunnel `replicant-launch` hacia ese origen Nexus y protegido por Cloudflare Access + Google con una política independiente. DigitalOcean tiene su acceso independiente en `/salones/` con autenticación HTTP.
