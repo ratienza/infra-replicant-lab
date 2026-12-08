@@ -108,9 +108,10 @@ Este gráfico separa dos ideas que antes aparecían mezcladas: **dónde se despl
 | Replicant Lab en Nexus | ✅ Runtime Nginx estático validado · `8082` |
 | Business Hub privado | ✅ [Abrir Hub](https://hub.thereplicantlab.com/) · Nexus `8091` en loopback · Google mediante Cloudflare Access |
 | Reserva-Pistas-UTP | ✅ Validada y observada en Nexus · `8083` |
-| Cartera Estratégica | ✅ [v2.2.1 y acceso común TRL](aplicaciones/cartera-estrategica.md) · Nexus `8085` · OAuth interno + PIN · Indexa API oficial |
+| Cartera Estratégica | ✅ [v2.2.2 · revisión visual v4](aplicaciones/cartera-estrategica.md) · Nexus `8085` · OAuth interno + PIN · Indexa API oficial |
 | CryptoWallet | ✅ [V1.7.8 y acceso común TRL](aplicaciones/cryptowallet.md) · Nexus `8516` · conciliación Wallet/Pro · Google interno, PIN, privacidad ON · previa independiente `8517` |
 | Moon Capital | ✅ [v1.1.0, acceso privado](aplicaciones/moon-capital.md) · Nexus |
+| SweepTick | 🧪 [Papel y OKX demo · auditoría y pendientes](aplicaciones/sweeptick.md) · Nexus |
 | CiclosBTC | ✅ [v1.1.0, análisis de ciclos BTC/USD](aplicaciones/btc-cycle-lab.md) · Nexus y DigitalOcean |
 | RELATICK-CLAUDE | ✅ [Demo congelada](aplicaciones/relatick.md) · Nexus · `1add8a6` |
 | Backups Lab | ✅ [Copias y recuperación](aplicaciones/backups-lab.md) · Nexus `8087` |

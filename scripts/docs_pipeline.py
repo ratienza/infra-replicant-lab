@@ -59,6 +59,7 @@ APP_PORTABLES = {
     "erasmushomes-control": ("ErasmusHomes · Control del MVP", "aplicaciones/erasmushomes-control.md"),
     "relatick": ("RELATICK-CLAUDE", "aplicaciones/relatick.md"),
     "btc-cycle-lab": ("CiclosBTC", "aplicaciones/btc-cycle-lab.md"),
+    "sweeptick": ("SweepTick", "aplicaciones/sweeptick.md"),
 }
 
 APP_EXPECTED_MARKERS = {
@@ -78,6 +79,7 @@ APP_EXPECTED_MARKERS = {
     "erasmushomes-control": ("Objetivo diciembre", "SHA ErasmusHomes main", "roadmap.yaml"),
     "relatick": ("Docker Compose", "Cloudflare Access", "PostgreSQL", "Mailpit", "demo-v1.0-beta"),
     "btc-cycle-lab": ("CiclosBTC", "Nexus", "DigitalOcean", "Kraken"),
+    "sweeptick": ("SweepTick", "OKX demo", "Cloudflare Access", "SQLite"),
 }
 
 MERMAID_FENCE = re.compile(r"^```mermaid\s*$\n(.*?)^```\s*$", re.MULTILINE | re.DOTALL)

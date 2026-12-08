@@ -57,6 +57,7 @@ Además de los servicios de la tabla, CiclosBTC ejecuta `ciclosbtc:1.1.0-25aca09
 | `8088/tcp` | RELATICK-CLAUDE · demo congelada | LAN, loopback y acceso exterior por Tunnel |
 | `8089/tcp` | RELATICK · Mailpit | LAN, loopback y Tunnel |
 | `8091/tcp` | Business Hub privado | Loopback y Tunnel con validación Access |
+| `8540/tcp` | [SweepTick](../aplicaciones/sweeptick.md) · panel Python | HTTP en LAN y hostname HTTPS con Access |
 | `8092/tcp` | CiclosBTC · gateway | Loopback y Tunnel con validación Access |
 | `8190/tcp` | Soporte SH · réplica Relatick | Loopback y Tunnel |
 | `8516/tcp` | CryptoWallet · producción privada | localhost; Tunnel |

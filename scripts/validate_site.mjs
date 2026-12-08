@@ -37,6 +37,7 @@ const routes = [
   { route: "/aplicaciones/cryptowallet/", name: "cryptowallet", diagrams: 0 },
   { route: "/aplicaciones/moon-capital/", name: "moon-capital", diagrams: 0 },
   { route: "/aplicaciones/btc-cycle-lab/", name: "btc-cycle-lab", diagrams: 0 },
+  { route: "/aplicaciones/sweeptick/", name: "sweeptick", diagrams: 0 },
   { route: "/aplicaciones/relatick/", name: "relatick", diagrams: 1 },
   { route: "/aplicaciones/relatick-operacion/", name: "relatick-operation", diagrams: 1 },
   { route: "/aplicaciones/web-corporativa-trl/", name: "web-corporativa-trl", diagrams: 1 },
@@ -155,8 +156,8 @@ for (const item of routes) {
       legacyMarkdownLinks: [...document.querySelectorAll(".app-card a")].filter(link => /aplicaciones\/.+\.md$/.test(link.getAttribute("href") ?? "")).length,
     }));
     if (
-      catalog.cards !== 16 || catalog.types !== 16 || catalog.links.length !== 16 || catalog.legacyMarkdownLinks !== 0
-      || !["relatick", "moon-capital", "btc-cycle-lab"].every(slug => catalog.links.some(link => link?.endsWith("/" + slug + ".html")))
+      catalog.cards !== 17 || catalog.types !== 17 || catalog.links.length !== 17 || catalog.legacyMarkdownLinks !== 0
+      || !["relatick", "moon-capital", "btc-cycle-lab", "sweeptick"].every(slug => catalog.links.some(link => link?.endsWith("/" + slug + ".html")))
       || catalog.descriptions.some(length => length < 250)
       || catalog.links.some(link => !link?.includes("/downloads/apps/") || !link.endsWith(".html"))
     ) {
@@ -169,7 +170,7 @@ for (const item of routes) {
       hasFicha: [...document.querySelectorAll("main a")].some(link => /\/downloads\/apps\/.+\.html$/.test(link.href)),
       left: [...document.querySelectorAll(".md-sidebar--primary nav a")].map(link => link.textContent.replace(/\s+/g, " ").trim()),
     }));
-    const expectedApps = ["Índice", "PULA", "App Launch", "ErasmusHomes · Control del MVP", "Salones AV", "Reserva-Pistas-UTP", "Consumos Cupra", "CV de Raúl", "Control de Red", "Cartera Estratégica", "CryptoWallet", "Replicant Lab", "Moon Capital", "CiclosBTC", "RELATICK-CLAUDE"];
+    const expectedApps = ["Índice", "PULA", "App Launch", "ErasmusHomes · Control del MVP", "Salones AV", "Reserva-Pistas-UTP", "Consumos Cupra", "CV de Raúl", "Control de Red", "Cartera Estratégica", "CryptoWallet", "Replicant Lab", "Moon Capital", "CiclosBTC", "RELATICK-CLAUDE", "SweepTick"];
     if (!application.hasAccesses || !application.hasFicha || !expectedApps.every(value => application.left.includes(value))) {
       failures.push(`${item.route}: incomplete application access/navigation ${JSON.stringify(application)}`);
     }
@@ -402,6 +403,7 @@ for (const slug of [
   "pula",
   "app-launch",
   "salones-av",
+  "sweeptick",
   "reserva-pistas-utp",
   "consumos-cupra",
   "cv-raul",
