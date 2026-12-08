@@ -102,9 +102,9 @@ Descubre e inventaría dispositivos de la red local. Ayuda a revisar direccionam
 <article class="app-card" markdown>
 ## Cartera Estratégica
 <p class="app-type">Análisis financiero</p>
-Gestiona y analiza una cartera personal de inversión. La v2.2.1 incorpora P&G realizadas, análisis por activo y navegación móvil; se publica de forma privada mediante Cloudflare Access, Google OIDC interno y PIN de seis cifras. SQLite permanece privada en Nexus y la API oficial de Indexa alimenta exclusivamente su cuenta y sus diez fondos.
+Gestiona y analiza una cartera personal de inversión. La v2.2.2 añade históricos, comparación con la estrategia v4 y rotaciones legibles; se publica de forma privada mediante Cloudflare Access, Google OIDC interno y PIN de seis cifras. SQLite permanece privada en Nexus y la API oficial de Indexa alimenta exclusivamente su cuenta y sus diez fondos.
 
-<dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>Python, Streamlit, SQLite</dd><dt>Repositorio</dt><dd><code>ratienza/cartera-estrategica</code></dd><dt>Deploy</dt><dd>Docker Compose</dd><dt>Runtime</dt><dd>Nexus · <code>8085</code></dd><dt>Estado</dt><dd>v2.2.1 · acceso común TRL</dd><dt>URL pública</dt><dd><a href="https://cartera.thereplicantlab.com/">Cartera protegida</a></dd></dl>
+<dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>Python, Streamlit, SQLite</dd><dt>Repositorio</dt><dd><code>ratienza/cartera-estrategica</code></dd><dt>Deploy</dt><dd>Docker Compose</dd><dt>Runtime</dt><dd>Nexus · <code>8085</code></dd><dt>Estado</dt><dd>v2.2.2 · revisión visual v4</dd><dt>URL pública</dt><dd><a href="https://cartera.thereplicantlab.com/">Cartera protegida</a></dd></dl>
 
 <p class="app-accesses"><a href="../downloads/apps/cartera-estrategica.html">Ficha técnica</a> · <a href="https://cartera.thereplicantlab.com/">Acceso protegido</a> · <a href="http://192.168.18.220:8085/">Nexus LAN</a> · <a href="http://192.168.18.220/">App Launch</a></p>
 </article>
@@ -174,6 +174,15 @@ Seguimiento y conciliación de inversiones en preventas y nodos. FastAPI, SQLite
 Reloj, escenarios, hitos, patrones y estacionalidad de BTC/USD. El panel distingue los cierres diarios del precio intradía y permite comparar hipótesis. La versión 1.1.0 dispone de un servicio independiente en Nexus y de una entrada en DigitalOcean.
 
 <p class="app-accesses"><a href="../downloads/apps/btc-cycle-lab.html">Ficha técnica</a> · <a href="btc-cycle-lab/">Documentación</a> · <a href="https://ciclos.thereplicantlab.com/">Nexus</a> · <a href="https://app.raulatienza.com/btc-cycle-lab/">DigitalOcean</a></p>
+</article>
+<article class="app-card" markdown>
+## SweepTick
+<p class="app-type">Trading simulado BTC/USDC · Nexus</p>
+Papel con datos públicos y demo de OKX con saldo virtual. Panel de posiciones, diario y riesgo. OKX demo está en fase de validación supervisada.
+
+<dl><dt>Herramienta</dt><dd>Claude Code</dd><dt>Stack</dt><dd>Python, CCXT, SQLite</dd><dt>Runtime</dt><dd>Nexus · Cloudflare Access y PIN</dd></dl>
+
+<p class="app-accesses"><a href="../downloads/apps/sweeptick.html">Ficha técnica</a> · <a href="../downloads/apps/sweeptick.pdf">Ficha PDF</a> · <a href="sweeptick/">Documentación y auditoría</a> · <a href="https://sweeptick.thereplicantlab.com/">Entrar</a></p>
 </article>
 </div>
 

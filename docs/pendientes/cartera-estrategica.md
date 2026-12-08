@@ -13,8 +13,9 @@ No existe un pendiente bloqueante específico de publicación, OIDC o PIN de Car
 - App Launch y los servicios `8081–8084` no cambiaron durante esta publicación.
 - La configuración sensible y las rutas privadas no se documentan.
 
-## Pendientes posteriores a v2.1.0
+## Pendientes posteriores a v2.2.2
 
-- La privacidad visual cubre la aplicación v2.1.0, incluidos tarjetas, tabla, gráficos y tooltips de P&G. Cualquier ampliación requiere un encargo propio.
+- Incorporar análisis con datos reales mediante API en una versión posterior; no se incluye en el cierre visual de v4.
+- El borrador de fase 1 se muestra como simulación; esta entrega no confirma ni ejecuta operaciones.
 - No existe tarea autónoma diaria de refresco Indexa con la aplicación cerrada. Solo se intenta al abrir/recargar sesión o con el botón. Añadir un programador sería una mejora futura.
 - Vigilar cambios en el esquema de la API oficial de Indexa sin permitir fallback silencioso a proveedores externos. Ver [contrato vigente](../aplicaciones/cartera-estrategica.md).

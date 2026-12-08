@@ -38,6 +38,7 @@ nav:
       - RELATICK-CLAUDE: aplicaciones/relatick.md
       - RELATICK · Manuales y operación: aplicaciones/relatick-operacion.md
       - Moon Capital: aplicaciones/moon-capital.md
+      - SweepTick: aplicaciones/sweeptick.md
       - CiclosBTC: aplicaciones/btc-cycle-lab.md
       - Web corporativa TRL: aplicaciones/web-corporativa-trl.md
       - Replicant Lab: aplicaciones/replicant-lab.md
@@ -57,6 +58,8 @@ nav:
   - Decisiones: decisiones.md
   - Change Log:
       - Índice: cambios/index.md
+      - 08/12/2026 · Cartera v2.2.2: cambios/2026-12-08.md
+      - 6 de diciembre de 2026: cambios/2026-12-06.md
       - 4 de diciembre de 2026: cambios/2026-12-04.md
       - 1 de diciembre de 2026: cambios/2026-12-01.md
       - 30 de noviembre de 2026: cambios/2026-11-30.md

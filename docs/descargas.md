@@ -38,6 +38,7 @@ Cada pareja HTML/PDF se genera desde la misma página Markdown incluida en la na
 | Moon Capital | [Descargar](downloads/apps/moon-capital.html) | [Descargar](downloads/apps/moon-capital.pdf) |
 | CiclosBTC | [Descargar](downloads/apps/btc-cycle-lab.html) | [Descargar](downloads/apps/btc-cycle-lab.pdf) |
 | RELATICK-CLAUDE | [Descargar](downloads/apps/relatick.html) | [Descargar](downloads/apps/relatick.pdf) |
+| SweepTick | [Descargar](downloads/apps/sweeptick.html) | [Descargar](downloads/apps/sweeptick.pdf) |
 
 ## Propiedades verificables
 

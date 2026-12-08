@@ -1,6 +1,6 @@
 # Pendientes · Resumen
 
-**Corte del 1 de diciembre de 2026.** Revisión de 21 aplicaciones, líneas de producto y servicios. Las fichas enlazan los encargos, las incidencias y las comprobaciones que sustentan cada estado.
+**Corte base del 1 de diciembre de 2026, ampliado el 6 de diciembre con SweepTick.** Las fichas enlazan los encargos, las incidencias y las comprobaciones que sustentan cada estado.
 
 ## Prioridades de cierre
 
@@ -15,9 +15,10 @@
 | [RELATICK-SH](../aplicaciones/relatick.md#pendientes-al-1-de-diciembre-de-2026) | Hito abierto | Acta WSL2, kit Windows, correo, rol Owner y marca por organización. |
 | [RELATICK-CLAUDE](../aplicaciones/relatick.md#pendientes-al-1-de-diciembre-de-2026) | Demo congelada | Decidir cuándo publicar las mejoras ya versionadas y revalidar el recorrido. |
 | [RELATICK-WORK](../aplicaciones/relatick.md#pendientes-al-1-de-diciembre-de-2026) | Aceptación pendiente | Revisar WO-008, altas, invitaciones IT y recorrido del ticket. |
-| [Cartera Estratégica](../aplicaciones/cartera-estrategica.md#pendientes-al-1-de-diciembre-de-2026) | Decisión | PR #41 en borrador. Actualización Indexa con app cerrada por priorizar. |
+| [Cartera Estratégica](cartera-estrategica.md) | Mejora futura | Refresco de Indexa con la app cerrada y API para análisis reales, por priorizar. |
 | [CryptoWallet](../aplicaciones/cryptowallet.md#pendientes-al-1-de-diciembre-de-2026) | Validación del titular | Contrastar depósito y compra en Logbook. Dashboard #2 y evolución V2 abiertos. |
 | [Moon Capital](../aplicaciones/moon-capital.md#pendientes-al-1-de-diciembre-de-2026) | Validación de datos | Confirmar el reclamable de CHIRP. Copia diaria verificada. |
+| [SweepTick](../aplicaciones/sweeptick.md#pendientes-antes-de-usar-la-demo-desatendida) | OKX demo supervisada | Conciliar órdenes y parada, verificar Access y el origen LAN, medir un rodaje y probar copia/restauración. |
 | [CiclosBTC](../aplicaciones/btc-cycle-lab.md#pendientes-al-1-de-diciembre-de-2026) | Copia pendiente | Validar copia y restauración del servicio independiente. Asesor IA desactivado. |
 | [Web corporativa TRL](../aplicaciones/web-corporativa-trl.md#pendientes-al-1-de-diciembre-de-2026) | Validación móvil | Confirmar el envío real y conciliar las incidencias abiertas del asesor y del sitio. |
 | [Business Hub](../aplicaciones/replicant-lab.md#pendientes-al-1-de-diciembre-de-2026) | Seguimiento | Enlazar pendientes desde el inventario comercial y resolver originales de marca. Google ya operativo. |

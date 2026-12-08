@@ -1,5 +1,9 @@
 # Aplicación · Backups Lab
 
+## Cobertura pendiente · SweepTick
+
+No se ha acreditado un alcance de copia ni restauración para SweepTick. La [ficha de la demo](sweeptick.md#pendientes-antes-de-usar-la-demo-desatendida) registra el alta pendiente y la prueba de recuperación.
+
 ## Pendientes al 1 de diciembre de 2026
 
 En Nexus, v1.1.10 muestra 13 entradas registradas y ocho programaciones activas. Moon Capital y `relatick-pruebas` tienen copia verificada del 1 de diciembre a las 03:00 (hora peninsular).

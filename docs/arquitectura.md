@@ -71,6 +71,8 @@ Cada hostname protegido aplica su política Access. CiclosBTC en Nexus tiene un 
 | Business Hub privado | `hub.thereplicantlab.com` | `http://127.0.0.1:8091` |
 | CiclosBTC | `ciclos.thereplicantlab.com` | `http://127.0.0.1:8092` |
 
+**Alta observada el 6 de diciembre.** [SweepTick](aplicaciones/sweeptick.md) sirve el panel en `8540/tcp` y publica `sweeptick.thereplicantlab.com`. El acceso exterior anónimo redirige a Cloudflare Access. El origen también responde directamente por HTTP en la LAN. La configuración exacta de ingress y audiencia queda por comprobar.
+
 Los orígenes de la tabla corresponden a las rutas verificadas en el panel del Tunnel el 30/11/2026. El Business Hub usa Google y una política Access individual. El conector valida el token para la audiencia del Hub y el origen escucha en loopback. Las rutas de Mailpit y Soporte SH se registran como parte del inventario de infraestructura. CiclosBTC tiene además [una ruta separada en DigitalOcean](https://app.raulatienza.com/btc-cycle-lab/).
 
 ## LAN y host físico

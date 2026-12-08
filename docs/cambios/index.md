@@ -1,5 +1,9 @@
 # Change Log
 
+- [08/12/2026 · Cartera v2.2.2: estrategia v4, histórico y rotaciones](2026-12-08.md)
+
+- [6 de diciembre de 2026 · SweepTick](2026-12-06.md)
+
 - [4 de diciembre de 2026 · Salones AV y Videoconferencia](2026-12-04.md)
 
 - [1 de diciembre de 2026 · pendientes por aplicación](2026-12-01.md)
