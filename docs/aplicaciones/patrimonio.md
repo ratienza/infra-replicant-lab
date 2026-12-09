@@ -10,7 +10,7 @@
 | Acceso | Cloudflare Access con Google, restringido al titular, y PIN de la aplicación |
 | Datos | Cortes reales de Cartera Estratégica y CryptoWallet en Nexus. Lectura cada cinco minutos |
 
-Dashboard de consulta con saldo consolidado, atribución de P&G y fichas de cash, inversiones y cripto. La vista de Cartera muestra la evolución registrada en el origen. CryptoWallet muestra su último corte y la cobertura disponible. El ojo oculta valores y gráficos y la rueda abre el cambio de PIN.
+Dashboard de consulta con saldo consolidado, atribución de P&G y fichas de cash, inversiones y cripto. La portada incluye la aportación gráfica de Cash, Inversiones y Cripto a la P&G, la composición con pesos y minigráficos y el evolutivo con selección de período, saldo y variación. Cartera muestra su histórico y la distribución de inversiones. CryptoWallet muestra la evolución desde los primeros cortes registrados, la P&G y los repartos de cripto y liquidez en USD, con equivalencia en EUR. La serie consolidada empieza con los primeros cortes de la integración. Los importes, porcentajes y ejes usan agrupación española de miles. El ojo oculta valores y gráficos y la rueda abre el cambio de PIN.
 
 La tarjeta de acceso usa seis casillas y permite pegar el PIN o introducirlo en un solo campo. En escritorio muestra el logo TRL en relieve y en móvil usa el isotipo plano, como Cartera Estratégica. El panel usa los logotipos oficiales para cada tema y tamaño.
 
