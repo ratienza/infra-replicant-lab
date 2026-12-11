@@ -2,7 +2,7 @@
 
 **11 de diciembre de 2026 · Piloto de administración remota de Nexus**
 
-Un Mac situado fuera de casa alcanza el servicio SSH de Nexus por WARP. Gateway ha permitido TCP 22 y rechazado la prueba de TCP 8081. Quedan por acreditar la identidad del servidor por un canal independiente, la sesión de usuario y la publicación desde el entorno de trabajo que operará el servidor.
+Desde una red móvil, el Mac autorizado abrió SSH por TCP 22 y consultó Docs por TCP 8082 mediante WARP. Gateway registró el permiso de ambos servicios y el bloqueo del puerto de control 8081. Se verificaron la identidad SSH de Nexus, el inicio de sesión con una clave dedicada y la conexión SSH de la app de Codex.
 
 [Arquitectura V1](arquitectura.md) · [Configurar la red](red/trl-vpn.md) · [Configurar SSH](operacion/trl-vpn-ssh.md) · [Diagnóstico y recuperación](operacion/trl-vpn-diagnostico.md) · [Ensayo de publicación](operacion/trl-vpn-nexus.md)
 
@@ -11,7 +11,7 @@ Un Mac situado fuera de casa alcanza el servicio SSH de Nexus por WARP. Gateway 
 | Necesidad de otro proyecto | Diseño que conviene consultar |
 | --- | --- |
 | Publicar una aplicación web con autenticación por nombre y mantener administración local | V1. Conservar la publicación HTTPS y las políticas de Access por aplicación. |
-| Administrar un host remoto desde un equipo inscrito, con acceso limitado a un servicio | V2. Añadir WARP, enrutamiento privado, Gateway y autenticación propia del servidor. |
+| Administrar un host remoto desde un equipo inscrito, con acceso limitado a servicios autorizados | V2. Añadir WARP, enrutamiento privado, Gateway y autenticación propia del servidor. |
 | Interconectar dos redes o permitir que el servidor inicie conexiones hacia los clientes | Exige un diseño adicional. Este piloto solo ensaya conexiones iniciadas desde el Mac. |
 
 La [V1](arquitectura.md) mantiene su dirección, diagramas, inventario y supuestos originales. La V2 amplía el plano de administración. La [red física](red/overview.md), los destinos de ejecución y el modelo de [publicación web](red/cloudflare-tunnel.md) siguen siendo independientes del cliente WARP.
@@ -26,24 +26,25 @@ flowchart TD
     split -->|Nexus| warp["WARP por MASQUE"]
     warp --> gate{"Gateway"}
     gate -->|Denegar| stop["Registro de bloqueo"]
-    gate -->|Permitir TCP 22| route["Ruta privada de un host"]
+    gate -->|Permitir TCP 22 y 8082| route["Ruta privada de un host"]
     route --> tunnel["Túnel replicant-launch"]
     access -->|Web autorizada| tunnel
     tunnel --> connector["cloudflared en Nexus"]
     connector --> origin["Origen web correspondiente"]
+    connector --> docs["Docs por IP privada"]
     connector --> ssh["Servidor OpenSSH"]
     ssh -->|Usuario autenticado| shell["Sesión de administración"]
 ```
 
-Las flechas siguen la solicitud. El conector establece la conexión de transporte **desde Nexus hacia Cloudflare**. Compartir conector no fusiona los controles. La entrada HTTPS de una aplicación usa la política de su nombre. La conexión SSH a una IP usa las reglas de red de Gateway y la autenticación de OpenSSH.
+Las flechas siguen la solicitud. El conector establece la conexión de transporte **desde Nexus hacia Cloudflare**. Compartir conector no fusiona los controles. La entrada HTTPS de una aplicación usa la política de su nombre. Los accesos privados por IP pasan por Gateway. SSH exige además la autenticación de OpenSSH.
 
 | Plano | Componentes | Límite del cambio |
 | --- | --- | --- |
 | Infraestructura | Replicant, Hyper-V, máquina virtual Nexus y red doméstica | El host físico y la VM deben seguir operativos. La sesión interactiva en Windows y Desktop Commander no intervienen en el trayecto. |
 | Entrega | GitHub, revisión, comprobaciones, imágenes y Compose | Una revisión en GitHub no actualiza la imagen en ejecución. |
-| Servicios | Nexus, DigitalOcean, Cloud Run y Firebase | El piloto solo añade una ruta hacia Nexus. Los demás destinos conservan su modelo de despliegue. |
-| Navegación web | App Launch, Docs, Hub y orígenes web | Launch enlaza servicios. El navegador sigue usando el nombre HTTPS autorizado. |
-| Administración | WARP, Gateway, ruta privada, conector y OpenSSH | Solo entra en el piloto el destino elegido. Cada cliente adicional requiere validación propia. |
+| Servicios | Nexus, DigitalOcean, Cloud Run y Firebase | El piloto añade una ruta hacia el host Nexus. |
+| Navegación web | App Launch, Docs, Hub y orígenes web | Launch enlaza servicios. Docs dispone de una vía HTTPS protegida y una vía privada por IP. |
+| Administración | WARP, Gateway, ruta privada, conector y OpenSSH | El piloto cubre el Mac verificado y los servicios aprobados. Cada cliente adicional requiere validación propia. |
 
 ## Seguir una conexión desde el teclado
 
@@ -92,8 +93,14 @@ La etiqueta **Cloudflare Mesh** de una ruta de sistema identifica un espacio de 
 - Una caída del conector común puede afectar simultáneamente al SSH privado y a los nombres HTTPS que usan ese túnel. Mantener acceso de recuperación por consola o LAN.
 - Una exclusión o un fallo de WARP afecta al camino privado del Mac. Un nombre web puede seguir funcionando.
 - El modo de inclusión deja el tráfico ordinario fuera de estas reglas de Gateway. Un bloqueo de Gateway no protege accesos alternativos desde la LAN.
-- El destino web de Docs y su puerto de origen son vías distintas. Durante el piloto se verifica el origen desde Nexus y el nombre protegido desde un navegador autorizado.
+- Docs por IP privada exige WARP y el permiso específico de Gateway. El nombre HTTPS de Docs utiliza su política de Cloudflare Access.
 - La identidad de la cuenta en WARP, la sesión local de macOS, el entorno de ejecución de un agente, el usuario de Ubuntu y las credenciales de GitHub tienen permisos separados. Una prueba válida en una Terminal no acredita acceso desde otra aplicación.
+
+## Publicar y trabajar en Nexus
+
+Con WARP conectado, usa `ssh raul@nexus` en Terminal. En la app de Codex, selecciona **Nexus** como conexión SSH y abre la carpeta del proyecto que debe ejecutarse en el servidor. El [procedimiento operativo](operacion/trl-vpn-nexus.md) incluye comprobaciones de identidad, sesión y sandbox.
+
+Al publicar un servicio en Nexus, registra sus puertos y protocolos, aplica el permiso de acceso privado correspondiente y prueba el recorrido desde una red externa con un equipo autorizado. Comprueba también un destino de control que deba quedar bloqueado. Una aplicación ligada a loopback necesita un origen privado adecuado antes de poder probarla por IP.
 
 ## Referencias
 

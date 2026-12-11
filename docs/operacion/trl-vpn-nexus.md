@@ -1,8 +1,17 @@
 # TRL-VPN · Primera publicación en Nexus
 
-**Criterio de aceptación.** Con el Mac en una red externa, el proceso que realiza el trabajo abre una sesión nueva por WARP, comprueba el host, publica la revisión aprobada de Docs, verifica la V1 y la V2 y deja evidencias. La misma prueba desde una Terminal humana se registra por separado. Utilizar otro equipo para administrar el servidor no acredita este recorrido.
+**Procedimiento para un despliegue remoto.** Con el Mac en una red externa, el proceso que realiza el trabajo abre una sesión nueva por WARP, comprueba el host, publica la revisión aprobada de Docs, verifica la V1 y la V2 y deja evidencias. La misma prueba desde una Terminal humana se registra por separado. Utilizar otro equipo para administrar el servidor no acredita este recorrido.
 
 [Arquitectura V2](../arquitectura-v2.md) · [Pruebas de red](trl-vpn-diagnostico.md) · [Acceso SSH](trl-vpn-ssh.md) · [Servicio de documentación](../aplicaciones/replicant-lab.md)
+
+## Usar Codex desde el Mac
+
+1. Activa WARP e identifica la sesión con `ssh raul@nexus 'hostname -s && whoami'`. La salida esperada es `nexus` y `raul`, en ese orden.
+2. En la app de Codex abre **Ajustes → Conexiones → SSH**, selecciona el alias `nexus` y comprueba que figura **Conectado**. Abre en esa conexión la carpeta de Nexus en la que quieres trabajar.
+3. En una terminal del servidor comprueba `codex --version` y `codex login status`. El piloto usó Codex 0.177.1 con la sesión de ChatGPT de la cuenta de trabajo en Nexus. Completa cualquier autenticación nueva con el código que genere la propia CLI.
+4. Si necesitas comprobar el sandbox Linux, ejecuta `codex sandbox -- /usr/bin/hostname -s` en Nexus. Debe devolver `nexus`. En el piloto Ubuntu 24.04 usó `/usr/bin/bwrap` y el perfil de AppArmor `bwrap-userns-restrict` suministrado por Ubuntu. Se verificó `kernel.apparmor_restrict_unprivileged_userns=1`. Usa `command -v bwrap` para detectar un binario que esté tomando precedencia en el PATH.
+
+Para acceso a Docs desde fuera, confirma WARP y abre `http://192.168.18.220:8082/arquitectura-v2/`. Con el mismo dispositivo y una red exterior, reproduce el bloqueo de control mediante `nc -vz -G 5 192.168.18.220 8081`. Si cambia el puerto o se incorpora un dispositivo, repite ambas comprobaciones con su permiso específico. El [registro del piloto](../cambios/2026-12-11.md) distingue la publicación desde el puesto de administración y las pruebas desde el Mac.
 
 ## 1 · Preparar el cambio en GitHub
 
