@@ -22,6 +22,12 @@ const screenshots = args.get("screenshots") ? path.resolve(args.get("screenshots
 const routes = [
   { route: "/", name: "home", diagrams: 1 },
   { route: "/arquitectura/", name: "architecture", diagrams: 4 },
+  { route: "/arquitectura-v2/", name: "architecture-v2", diagrams: 2 },
+  { route: "/red/trl-vpn/", name: "vpn-setup", diagrams: 0 },
+  { route: "/operacion/trl-vpn-diagnostico/", name: "vpn-diagnostics", diagrams: 0 },
+  { route: "/operacion/trl-vpn-ssh/", name: "vpn-ssh", diagrams: 0 },
+  { route: "/operacion/trl-vpn-nexus/", name: "vpn-deploy", diagrams: 0 },
+  { route: "/cambios/2026-12-11/", name: "vpn-log", diagrams: 0 },
   { route: "/fases/", name: "evolution", diagrams: 0 },
   { route: "/hosts/nexus/", name: "nexus", diagrams: 0 },
   { route: "/red/cloudflare-tunnel/", name: "cloudflare", diagrams: 1 },
@@ -261,7 +267,7 @@ for (const item of routes) {
   if (actionableConsoleErrors.length) failures.push(`${item.route}: console ${actionableConsoleErrors.join(" | ")}`);
   if (actionableRequestFailures.length) failures.push(`${item.route}: requests ${actionableRequestFailures.join(" | ")}`);
   if (responseFailures.length) failures.push(`${item.route}: responses ${responseFailures.join(" | ")}`);
-  if (screenshots && ["home", "architecture", "nexus", "cloudflare", "applications", "pending", "changelog", "downloads", "governance"].includes(item.name)) {
+  if (screenshots && ["home", "architecture", "architecture-v2", "nexus", "cloudflare", "applications", "pending", "changelog", "downloads", "governance"].includes(item.name)) {
     await page.screenshot({ path: path.join(screenshots, `${item.name}-desktop.png`), fullPage: true });
   }
   page.off("console", onConsole);
@@ -421,7 +427,7 @@ for (const slug of [
     pdf: await compareDownload(`downloads/apps/${slug}.pdf`, "application/pdf"),
   };
 }
-if (totalDiagrams !== 20) failures.push(`Expected twenty Mermaid diagrams across site, got ${totalDiagrams}`);
+if (totalDiagrams !== 22) failures.push(`Expected twenty-two Mermaid diagrams across site, got ${totalDiagrams}`);
 if (failures.length) throw new Error(failures.join("\n"));
 
 const report = {

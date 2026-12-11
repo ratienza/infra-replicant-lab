@@ -1,5 +1,9 @@
 # Operación · SSH
 
+## Desde el Mac por TRL-VPN
+
+[Configuración del cliente y Gateway](../red/trl-vpn.md) · [Pruebas de conectividad](trl-vpn-diagnostico.md) · [Verificación de identidad, claves y alias](trl-vpn-ssh.md). La clave del Mac se gestiona por separado de la de Replicant.
+
 ## Desde Replicant
 
 ```powershell
