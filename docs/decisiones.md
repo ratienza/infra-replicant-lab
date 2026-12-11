@@ -4,6 +4,7 @@ Registro corto de decisiones que no conviene redescubrir.
 
 | Decisión | Motivo |
 |---|---|
+| [TRL-VPN · V2](arquitectura-v2.md) conserva la V1 y reutiliza el túnel para una ruta de host | Separar acceso web, selección del tráfico de administración, autorización de red e identidad SSH. Mantener la consola de rescate y evitar ampliar el piloto a la subred. |
 | Nexus usa IP fija `.220` | Identidad estable del servidor local |
 | Replicant usa `.200` | Identidad estable del host físico |
 | Aliases locales sin servidor DNS | Replicant resuelve `nexus → 192.168.18.220` y `replicant → 192.168.18.200` mediante `hosts`; no se añade infraestructura DNS |

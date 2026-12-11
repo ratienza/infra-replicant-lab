@@ -1,5 +1,7 @@
 # Change Log
 
+- [11/12/2026 · Arquitectura V2 y piloto TRL-VPN](2026-12-11.md)
+
 - [08/12/2026 · Cartera v2.2.2: estrategia v4, histórico y rotaciones](2026-12-08.md)
 
 - [6 de diciembre de 2026 · SweepTick](2026-12-06.md)

@@ -3,7 +3,9 @@ site_description: Documentación viva de infraestructura, hosts, red, despliegue
 
 nav:
   - Inicio: index.md
-  - Arquitectura: arquitectura.md
+  - Arquitectura:
+      - V1 · Modelo inicial: arquitectura.md
+      - V2 · TRL-VPN: arquitectura-v2.md
   - Evolución: fases/index.md
   - Hosts:
       - Replicant: hosts/replicant.md
@@ -12,6 +14,7 @@ nav:
       - GitHub: hosts/github.md
   - Red:
       - Visión general: red/overview.md
+      - TRL-VPN · Configuración: red/trl-vpn.md
       - Inventario provisional: red/inventario.md
   - Cloudflare: red/cloudflare-tunnel.md
   - Despliegue:
@@ -20,6 +23,9 @@ nav:
       - Docker: despliegue/docker.md
   - Operación:
       - SSH: operacion/ssh.md
+      - TRL-VPN · Pruebas y recuperación: operacion/trl-vpn-diagnostico.md
+      - TRL-VPN · Identidad SSH: operacion/trl-vpn-ssh.md
+      - TRL-VPN · Publicar en Nexus: operacion/trl-vpn-nexus.md
       - Comandos útiles: operacion/comandos-utiles.md
       - Mantenimiento: operacion/mantenimiento.md
 
@@ -59,6 +65,7 @@ nav:
   - Decisiones: decisiones.md
   - Change Log:
       - Índice: cambios/index.md
+      - 11/12/2026 · TRL-VPN: cambios/2026-12-11.md
       - 08/12/2026 · Cartera v2.2.2: cambios/2026-12-08.md
       - 6 de diciembre de 2026: cambios/2026-12-06.md
       - 4 de diciembre de 2026: cambios/2026-12-04.md

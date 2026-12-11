@@ -9,6 +9,10 @@ Manual vivo de la infraestructura local y cloud del laboratorio: qué existe, d�
 
 [Consultar los pendientes por aplicación al 1 de diciembre de 2026](pendientes/index.md).
 
+**Arquitectura del laboratorio** · [V1 · Publicación web y acceso local](arquitectura.md) · [V2 · TRL-VPN y administración remota](arquitectura-v2.md)
+
+[Configurar el Mac y Gateway](red/trl-vpn.md) · [Diagnosticar la conexión](operacion/trl-vpn-diagnostico.md) · [Validar SSH](operacion/trl-vpn-ssh.md) · [Publicar en Nexus](operacion/trl-vpn-nexus.md)
+
 ## Arquitectura de un vistazo
 
 <div class="replicant-architecture" style="overflow-x:auto; margin:1rem 0;">
