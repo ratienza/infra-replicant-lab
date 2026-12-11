@@ -2,7 +2,7 @@
 
 **11 de diciembre de 2026 · Piloto de administración remota de Nexus**
 
-Desde una red móvil, el Mac autorizado abrió SSH por TCP 22 y consultó Docs por TCP 8082 mediante WARP. Gateway registró el permiso de ambos servicios y el bloqueo del puerto de control 8081. Se verificaron la identidad SSH de Nexus, el inicio de sesión con una clave dedicada y la conexión SSH de la app de Codex.
+El Mac autorizado verificó SSH por TCP 22 mediante WARP desde una red externa. En un ensayo posterior desde la red móvil, el navegador consultó Docs por TCP 8082. Gateway registró el permiso de ambos servicios y el bloqueo del puerto de control 8081. Se verificaron la identidad SSH de Nexus, el inicio de sesión con una clave dedicada y la conexión SSH de la app de Codex.
 
 [Arquitectura V1](arquitectura.md) · [Configurar la red](red/trl-vpn.md) · [Configurar SSH](operacion/trl-vpn-ssh.md) · [Diagnóstico y recuperación](operacion/trl-vpn-diagnostico.md) · [Ensayo de publicación](operacion/trl-vpn-nexus.md)
 
