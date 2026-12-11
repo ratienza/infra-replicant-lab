@@ -4,9 +4,9 @@
 
 Queda confirmar la política de acceso externo de la réplica de RELATICK-SH. La excepción temporal de Mailpit se revisará al terminar las demos. [Operación de RELATICK](../aplicaciones/relatick-operacion.md#pendientes-al-1-de-diciembre-de-2026).
 
-## TRL-VPN · 11 de diciembre de 2026
+## TRL-VPN · Piloto cerrado el 11 de diciembre de 2026
 
-La [V2](../arquitectura-v2.md) tiene transporte probado desde Terminal. Falta verificar la identidad del servidor, autorizar la clave del Mac, validar ambos alias y probar el acceso del ejecutor real. Revisar el segundo factor, la revocación, las sesiones de macOS y la continuidad web. Cerrar solo con las [evidencias de publicación](../operacion/trl-vpn-nexus.md) y el [registro del piloto](../cambios/2026-12-11.md).
+La [V2](../arquitectura-v2.md) registra el acceso de este Mac por WARP a SSH y Docs, el control de bloqueo TCP y la conexión de Codex a Nexus. Las pruebas y su alcance constan en el [registro del piloto](../cambios/2026-12-11.md). Cada nueva alta de dispositivo o servicio se documenta y valida en su propio cambio.
 
 ## Checkouts
 

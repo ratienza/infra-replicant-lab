@@ -126,6 +126,12 @@ Desde **Networking → Routes → Create route → Tunnel CIDR**, indicar la mis
 
 Usar el simulador de rutas con la IP del servidor y una IP vecina sin servicio asignado al piloto. La primera debe seleccionar el túnel esperado. La segunda debe quedar fuera de esta ruta. Si existe otro prefijo coincidente, identificarlo antes de seguir. La simulación no comprueba el puerto ni la identidad. Comparar hostnames y orígenes con el inventario inicial y comprobar en el Mac que ha recibido el perfil.
 
+## Añadir Docs a la ruta privada
+
+En Zero Trust, añade sobre el bloqueo del destino una regla de red `Allow` con las mismas condiciones de IP de destino, protocolo TCP, identidad y Device ID de la excepción SSH. Cambia el puerto de destino a TCP 8082. Comprueba el orden de las dos excepciones y del bloqueo. La misma ruta individual transporta ambos servicios.
+
+Activa WARP desde una red externa. Abre `http://192.168.18.220:8082/arquitectura-v2/` y correlaciona el permiso de TCP 8082 en Gateway. Verifica también el bloqueo de TCP 8081 para este piloto. Repite el patrón cuando publiques nuevos servicios privados, usando su puerto, protocolo y audiencia autorizada.
+
 **Continuar con las [pruebas 15 a 20](../operacion/trl-vpn-diagnostico.md).**
 
 ## Referencias de configuración
