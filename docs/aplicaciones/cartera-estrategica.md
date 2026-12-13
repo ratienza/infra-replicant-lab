@@ -1,6 +1,15 @@
 # Aplicación · Cartera Estratégica
 
-## Versión actual · v2.2.2 · Cartera v4
+## Versión actual · v2.2.4 · histórico desde el primer registro
+
+- **Resumen:** evolución de capital y P&G con filtros de año y mes; liquidez desde el primer movimiento efectivo (03/03/2025). Patrimonio distingue entre total verificable, subtotal con cobertura parcial y foto contable actual.
+- **Cartera actual:** coste de las posiciones abiertas, valor y P&G latente por activo, también si se vendió. Primera compra registrada el 30/04/2025.
+- **Cash:** saldo acumulado, saldo sin P&G del efectivo y P&G del efectivo. Las aportaciones y transferencias no son ganancias.
+- **Cobertura:** el 02/10/2026 es el primer cierre oficial de Indexa disponible, no el inicio de la cartera. Los huecos sin valoración se indican; no se imputan precios y el modo privado muestra escalas relativas.
+
+[PR #46](https://github.com/ratienza/cartera-estrategica/pull/46) · [Change Log](../cambios/2026-12-13.md).
+
+## Evolución anterior · v2.2.2 · Cartera v4
 
 Portada compacta con histórico de patrimonio y cash. Cartera actual separa posición y previsión. Objetivos compara la asignación actual, tras la fase 1 y objetivo mediante barras y tartas. Rotaciones identifica activos y cuentas pendientes. El modo privado enmascara importes y presenta históricos en base 100.
 
@@ -30,7 +39,7 @@ Aplicación privada de análisis y seguimiento financiero desarrollada con Pytho
 - **Aplicación / LAN:** [Cartera Estratégica](http://192.168.18.220:8085/)
 - **Aplicación / Internet:** [Cartera Estratégica](https://cartera.thereplicantlab.com/)
 - **Entrada de navegación LAN:** [App Launch](http://192.168.18.220/) en el puerto canónico `80`.
-- **Repositorio:** [ratienza/cartera-estrategica](https://github.com/ratienza/cartera-estrategica) · [entrega v2.2.2](https://github.com/ratienza/cartera-estrategica/pull/44).
+- **Repositorio:** [ratienza/cartera-estrategica](https://github.com/ratienza/cartera-estrategica) · [entrega v2.2.4](https://github.com/ratienza/cartera-estrategica/pull/46).
 
 La URL pública se publica exclusivamente mediante el Tunnel existente y no convierte el bind LAN en una exposición directa a Internet. App Launch es una entrada de navegación y enlaza esta ficha.
 
@@ -44,7 +53,7 @@ La URL pública se publica exclusivamente mediante el Tunnel existente y no conv
 | Acceso LAN | `http://192.168.18.220:8085` · HTTP `200` validado |
 | Acceso público | `https://cartera.thereplicantlab.com` · HTTPS mediante Tunnel y Access |
 | Seguridad | Cloudflare Access → Google OIDC interno → PIN de seis cifras |
-| Release | `v2.2.2` · [PR #44](https://github.com/ratienza/cartera-estrategica/pull/44) |
+| Release | `v2.2.4` · [PR #46](https://github.com/ratienza/cartera-estrategica/pull/46) |
 | Datos | Base real preservada; ningún dato financiero se publica aquí |
 
 Las bases, secretos, copias y exportaciones reales permanecen fuera de Git. No se publican rutas privadas, valores de configuración ni datos financieros.
