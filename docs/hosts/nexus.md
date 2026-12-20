@@ -172,3 +172,11 @@ Producción ejecuta `cryptowallet:1.6.11-45d83c7ffc7d`, SHA `45d83c7ffc7d6267df0
 Repositorio `/opt/apps/backups-lab`, API/web en Compose y ayudante fijo en socket Unix 0600; datos, estado, OAuth y clave privados fuera de Git. [HTTPS](https://backups.thereplicantlab.com/) y [LAN 8087](http://192.168.18.220:8087/). Runtime v1.1.3 en `1e7acbef8235faeb43ac8f7eeb07a70b24927abd`, API healthy y contratos esquema 2. Nueve aptas; CryptoWallet/Control Red con copia Drive y recuperación nuevas; previews excluidas y Facility original detenida. Retención 7/4/12/3 ON, seis horarios ON/tres OFF e historial preservados. [Ficha/manual](../aplicaciones/backups-lab.md). No equivale a respaldo integral de Nexus.
 
 Rollback de publicación v1.1.0 y snapshot SQLite privado consistente preparados. BL-002, seis horarios ON/tres OFF y operaciones históricas de retención intactos; no se ejecutaron borrados, sustituciones ni restauraciones productivas en el cierre v1.1.1.
+
+## TRL Nexus Notifications · 20/12/2026
+
+Servicio de usuario persistente (trl-notify.service, activo y habilitado)
+que supervisa los encargos autónomos registrados de Codex y envía avisos por
+Telegram. Sin puerto entrante; configuración privada fuera de Git. Se
+verificaron los comandos /menu y /status, envío, avance y detección real de
+un encargo activo, sin tocar su ejecución. [Operación y recuperación](../operacion/trl-nexus-notifications.md).

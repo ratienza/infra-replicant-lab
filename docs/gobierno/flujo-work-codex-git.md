@@ -124,3 +124,12 @@ Un encargo termina cuando cumple criterios, pruebas y documentación; sus eviden
 No usar “ejecuta lo último”; guardar el contrato solo en chat; editar `main`; reutilizar ramas ajenas; mezclar repositorios; confundir CI con aceptación; afirmar despliegue por existir un merge; declarar verificación sin observar runtime; cerrar aceptación visual con capturas locales; ni resolver colisiones silenciosamente.
 
 Consulta también el [sistema de encargos](../encargos/README.md) y el [bloque para Work](instrucciones-proyecto-work.md).
+
+## Avisos de encargos autónomos en Nexus
+
+Desde el 20/12/2026, [TRL Nexus Notifications](../operacion/trl-nexus-notifications.md)
+notifica al propietario por Telegram al finalizar el proceso, ante
+bloqueo/fallo comunicado y ofrece /status y /menu, avance acreditado y ETA
+orientativa. Todo encargo formal Nexus publica avance por hitos, mantiene
+RESULTADO.md y HANDOFF.md y aporta evidencias. La señal de fin abre la
+revisión del PM; no altera los gates de aprobación, merge y despliegue.

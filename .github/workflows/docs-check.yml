@@ -69,6 +69,11 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium
 
+      - name: Test TRL Nexus Notifications (offline)
+        run: |
+          python scripts/trl-notify/trl-notify selftest
+          python -m py_compile scripts/trl-notify/pair.py
+
       - name: Check generated documentation and portables
         run: |
           python scripts/erasmushomes_panel.py check

@@ -1,0 +1,12 @@
+[Unit]
+Description=TRL Nexus Notifications
+After=network-online.target
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/trl-notify serve
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target
