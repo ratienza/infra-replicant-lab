@@ -45,3 +45,12 @@ Estas reglas se aplican a todo el repositorio. Las instrucciones explícitas del
 - No declares validado lo que solo esté implementado o inspeccionado. Conserva los pendientes reales hasta que exista evidencia de cierre.
 - Cada entrega debe indicar: estado encontrado, cambios realizados, pruebas y resultados, riesgos o contradicciones, pendientes, siguiente paso y acciones no realizadas por falta de autorización.
 - Confirma expresamente repositorio, rama/SHA cuando aplique y que no se modificaron entornos, datos o sistemas fuera del alcance autorizado.
+
+## Progreso en encargos autónomos Nexus
+
+Los encargos formales ejecutados desde ~/.local/share/codex-jobs/<id>/repo
+deben comunicar avance por hitos verificables a TRL Nexus Notifications,
+mediante el comando de reporte o el marcador de HANDOFF que define
+docs/operacion/trl-nexus-notifications.md. No reportar secretos, datos
+financieros ni porcentajes estimados. El aviso de fin no sustituye la
+revisión del PM ni permite merge o despliegue.

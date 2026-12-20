@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""TRL Nexus Notifications: private bot and job watcher."""
+import argparse
+import datetime as dt
+import fcntl
+import json
+import os
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import re
+import sys
+import tempfile
+import time
+import urllib.request
+
+HOME=Path.home()
+CONFIG=HOME/".config/trl-notify/telegram.json"
+ROOT=HOME/".local/share/codex-jobs"
+STATE=HOME/".local/state/trl-notify"
+ALLOWED_STATES={"working","blocked","failed","ready"}
+JOB_RE=re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$")
+LABEL_FILE=HOME/".config/trl-notify/job-labels.json"
+os.umask(0o077)
+
+def read_json(path, default=None):
+    try:
+        if path.is_symlink(): return default
+        with path.open(encoding="utf-8") as f: return json.load(f)
+    except (OSError,ValueError): return default
+
+def atomic_json(path, obj):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    fd,tmp=tempfile.mkstemp(prefix=".tmp-",dir=path.parent)
+    try:
+        with os.fdopen(fd,"w",encoding="utf-8") as f:
+            json.dump(obj,f,ensure_ascii=False)
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
+
+def config():
+    if CONFIG.is_symlink() or CONFIG.stat().st_mode & 0o077:
+        raise RuntimeError("Credenciales sin permisos privados")
+    cfg=read_json(CONFIG)
+    if not isinstance(cfg,dict) or not cfg.get("token") or not cfg.get("chat_id"):
+        raise RuntimeError("Credenciales invalidas")
+    return cfg
+
+class Telegram:
+    def __init__(self): self.cfg=config()
+    def api(self,method,params=None,timeout=25):
+        url="https://api.telegram.org/bot"+self.cfg["token"]+"/"+method
+        req=urllib.request.Request(url,data=json.dumps(params or {}).encode(),
+                                   headers={"Content-Type":"application/json"})
+        try:
+            with urllib.request.urlopen(req,timeout=timeout) as response:
+                obj=json.load(response)
+            if not obj.get("ok"): raise RuntimeError()
+            return obj["result"]
+        except Exception:
+            raise RuntimeError("Fallo de API Telegram (sin credenciales)") from None
+    def send(self,message):
+        return self.api("sendMessage",{"chat_id":self.cfg["chat_id"],"text":message[:3900]})
+    def allowed(self,msg):
+        return (str(msg.get("chat",{}).get("id"))==str(self.cfg["chat_id"])
+                and msg.get("chat",{}).get("type")=="private")
+
+def job_title(jid):
+    labels=read_json(LABEL_FILE,{})
+    label=labels.get(jid) if isinstance(labels,dict) else None
+    return label[:120] if isinstance(label,str) and label.strip() else jid
+
+def safe_file(path):
+    try:
+        if not path.is_symlink() and path.is_file(): return path.stat()
+    except OSError: pass
+    return None
+
+def runner_alive(folder):
+    try:
+        p=folder/"pid"
+        if not safe_file(p): return None
+        pid=int(p.read_text().strip())
+        if pid<=1: return None
+        proc=Path("/proc")/str(pid)
+        if proc.stat().st_uid!=os.getuid(): return False
+        state=(proc/"stat").read_text().rsplit(") ",1)[1].split()[0]
+        if state=="Z": return False
+        cwd=Path(os.readlink(proc/"cwd")).resolve()
+        target=folder.resolve()
+        return cwd==target or target in cwd.parents
+    except (FileNotFoundError,ProcessLookupError): return False
+    except (OSError,ValueError,IndexError): return None
+
+def read_progress(folder):
+    p=read_json(folder/"TRL_PROGRESS.json",{})
+    if not isinstance(p,dict): p={}
+    # Existing mandated HANDOFF is a sandbox-friendly checkpoint for Codex.
+    h=folder/"repo"/"HANDOFF.md"
+    hs=safe_file(h)
+    enc=safe_file(folder/"ENCARGO.md")
+    if hs and enc and hs.st_mtime>=enc.st_mtime and hs.st_size<=1024*1024:
+        pattern=r"^TRL_PROGRESS: "+re.escape(folder.name)+r" \| ([0-9]{1,3})% \| (working|blocked|failed|ready) \| (.{1,160})$"
+        try:
+            marks=re.findall(pattern,h.read_text(encoding="utf-8",errors="replace"),re.M)
+            if marks and hs.st_mtime>=p.get("at",0):
+                n,s,ph=marks[-1]; p={"pct":int(n),"state":s,"phase":ph,"at":hs.st_mtime}
+        except (OSError,ValueError,TypeError): pass
+    if not isinstance(p,dict): return {}
+    pct=p.get("pct")
+    if type(pct) is not int or not 0<=pct<=100: return {}
+    phase=p.get("phase")
+    if not isinstance(phase,str) or not phase.strip(): return {}
+    state=p.get("state","working")
+    if state not in ALLOWED_STATES: return {}
+    return {"pct":pct,"phase":phase.strip()[:160],"state":state,
+            "at":p.get("at",0) if isinstance(p.get("at",0),(int,float)) else 0}
+
+def scan(root=ROOT):
+    jobs={}
+    if not root.is_dir(): return jobs
+    for folder in sorted(root.iterdir()):
+        if not JOB_RE.fullmatch(folder.name) or folder.is_symlink() or not folder.is_dir(): continue
+        enc=safe_file(folder/"ENCARGO.md")
+        if enc is None: continue
+        result=safe_file(folder/"RESULTADO.md")
+        result_ok=bool(result and result.st_size>0 and result.st_mtime>=enc.st_mtime)
+        log=safe_file(folder/"codex.log")
+        progress=read_progress(folder)
+        alive=runner_alive(folder)
+        if alive is True:
+            status=progress.get("state","working")
+            if status=="ready": status="working"
+        elif alive is False: status="review" if result_ok else "no_result"
+        else: status="unknown"
+        if status=="review" and progress.get("state") in {"blocked","failed","ready"}:
+            status=progress["state"]
+        jobs[folder.name]={"status":status,"alive":alive,"result":result_ok,
+            "progress":progress,"updated":max(enc.st_mtime,log.st_mtime if log else 0,
+                            result.st_mtime if result else 0,progress.get("at",0)),
+            "created":enc.st_mtime,
+            "handoff":bool(safe_file(folder/"repo"/"HANDOFF.md"))}
+    return jobs
+
+LABELS={"working":"🟢 Trabajando","blocked":"🔴 Bloqueado","failed":"🟠 Validación fallida",
+        "ready":"🟢 Listo para validación PM","review":"✅ Ejecución finalizada · revisar resultado",
+        "no_result":"⚠️ Ejecución parada sin resultado","unknown":"⚪ Estado no confirmado"}
+
+def when(ts):
+    return dt.datetime.fromtimestamp(ts,ZoneInfo("Europe/Madrid")).strftime("%d/%m %H:%M:%S %Z")
+
+def estimate_eta(j,now=None):
+    """Linear estimate anchored at start and the last real checkpoint."""
+    now=time.time() if now is None else now
+    p=j["progress"]
+    if j["status"]!="working" or j["alive"] is not True:
+        return "No aplicable al estado actual"
+    if not p or not p.get("at") or p["pct"]<10:
+        return "No estimable (falta avance suficiente)"
+    if p["pct"]>=100:
+        return "Pendiente del cierre técnico"
+    elapsed=p["at"]-j["created"]
+    if elapsed<300 or p["at"]>now:
+        return "No estimable (hito demasiado reciente)"
+    if now-p["at"]>3600:
+        return "No estimable (avance sin actualizar > 1 h)"
+    forecast=p["at"]+elapsed*(100-p["pct"])/p["pct"]
+    remain=forecast-now
+    if remain<=0:
+        return "Previsión superada; pendiente de nuevo hito"
+    mins=max(1,round(remain/60))
+    duration=f"{mins//60} h {mins%60:02d} min" if mins>=60 else f"{mins} min"
+    return f"≈ {duration} · {when(forecast)} (estimación lineal orientativa)"
+
+def format_job(jid,j):
+    p=j["progress"]
+    pct=f"{p['pct']} %" if p else "No comunicado"
+    if p and p.get("at"): pct+=f" (reportado {when(p['at'])})"
+    phase=p["phase"] if p else ("Encargo en curso" if j["alive"] else "Pendiente de revisión")
+    return (f"{LABELS[j['status']]}\n{job_title(jid)}\n"
+            f"Encargo: {jid}\nAvance: {pct}\nFase: {phase}\n"
+            f"Cierre estimado: {estimate_eta(j)}\n"
+            f"Última actividad: {when(j['updated'])}\n"
+            f"RESULTADO.md: {'disponible' if j['result'] else 'pendiente'}")
+
+def format_status(jobs):
+    if not jobs: return "NEXUS · Sin encargos registrados."
+    active=[(k,v) for k,v in jobs.items() if v["alive"] is True or v["status"]=="unknown"]
+    finished=sorted(((k,v) for k,v in jobs.items() if (k,v) not in active),
+                    key=lambda x:x[1]["updated"],reverse=True)
+    entries=sorted(active,key=lambda x:x[1]["updated"],reverse=True)+finished[:3]
+    blocks=["NEXUS · Estado de encargos"]
+    for k,j in entries:
+        block=format_job(k,j)
+        if sum(len(x)+2 for x in blocks)+len(block)>3600:
+            blocks.append("Hay más encargos registrados."); break
+        blocks.append(block)
+    return "\n\n".join(blocks)
+
+MENU="TRL Nexus Notifications\n\n/menu — Mostrar este menú\n/status — Estado y avance de encargos de Nexus"
+
+def notification_due(jid,job,old):
+    status=job["status"]
+    if status not in {"review","no_result","blocked","failed","ready"}: return False
+    # Ready is shown only after runner exit with a result.
+    # Terminal notices are never treated as PM approval.
+    key=f"{status}:{job['alive']}:{job['result']}"
+    if old and old.get("notice")==key: return False
+    if not old and time.time()-job["updated"]>86400: return False
+    return key
+
+def watch_once(tg,st):
+    current=scan()
+    previous=st.setdefault("jobs",{})
+    for jid,job in current.items():
+        old=previous.get(jid,{})
+        key=notification_due(jid,job,old)
+        if key:
+            tg.send("TRL Nexus · Aviso de encargo\n\n"+format_job(jid,job)+
+                "\n\nEl cierre y la aceptación corresponden al PM.")
+            old["notice"]=key
+        if job["status"]=="working" and old.get("observed")!="working": old.pop("notice",None)
+        old["observed"]=job["status"]
+        previous[jid]=old
+    atomic_json(STATE/"state.json",st)
+
+def serve():
+    STATE.mkdir(parents=True,exist_ok=True)
+    with (STATE/"lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        tg=Telegram()
+        st=read_json(STATE/"state.json",{}) or {}
+        if "offset" not in st:
+            # Discard only previous pairing traffic; future messages handled normally.
+            updates=tg.api("getUpdates",{"timeout":0,"limit":100})
+            st["offset"]=max((u["update_id"]+1 for u in updates),default=0)
+            atomic_json(STATE/"state.json",st)
+        tg.api("setMyCommands",{"commands":[{"command":"menu","description":"Menú del bot"},
+                      {"command":"status","description":"Estado y avance de encargos"}]})
+        print("TRL Nexus Notifications iniciado",flush=True)
+        while True:
+            try:
+                watch_once(tg,st)
+                updates=tg.api("getUpdates",{"offset":st["offset"],"timeout":15,"allowed_updates":["message"]},timeout=22)
+                for update in updates:
+                    msg=update.get("message",{})
+                    command=msg.get("text","").strip().split(" ",1)[0].split("@",1)[0].lower()
+                    if tg.allowed(msg):
+                        if command in {"/menu","/start"}: tg.send(MENU)
+                        elif command=="/status": tg.send(format_status(scan()))
+                    st["offset"]=update["update_id"]+1
+                    atomic_json(STATE/"state.json",st)
+            except Exception:
+                print("Incidencia temporal; reintento en 10 segundos (sin datos sensibles)",flush=True)
+                time.sleep(10)
+
+def report(jid,pct,phase,state):
+    if not JOB_RE.fullmatch(jid): raise ValueError("ID de encargo invalido")
+    d=ROOT/jid
+    if d.is_symlink() or not safe_file(d/"ENCARGO.md"): raise ValueError("Encargo no registrado")
+    if not 0<=pct<=100 or not phase.strip() or len(phase)>160: raise ValueError("Avance o fase invalido")
+    atomic_json(d/"TRL_PROGRESS.json",{"pct":pct,"phase":phase.strip(),"state":state,"at":time.time()})
+    print("Avance registrado")
+
+def selftest():
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp); d=root/"test-job"; d.mkdir()
+        (d/"ENCARGO.md").write_text("test")
+        (d/"pid").write_text("99999999")
+        assert scan(root)["test-job"]["status"]=="no_result"
+        with patch(__name__+".runner_alive",return_value=True):
+            j=scan(root)["test-job"]; assert j["status"]=="working"
+            assert "No comunicado" in format_job("test-job",j)
+            atomic_json(d/"TRL_PROGRESS.json",{"pct":40,"phase":"Pruebas","state":"working","at":time.time()})
+            assert "40 %" in format_job("test-job",scan(root)["test-job"])
+        (d/"RESULTADO.md").write_text("Resultado de prueba")
+        j=scan(root)["test-job"]
+        assert j["status"]=="review" and j["result"]
+        key=notification_due("test-job",j,{})
+        assert key and not notification_due("test-job",j,{"notice":key})
+        assert Telegram.allowed(type("Mock",(),{"cfg":{"chat_id":123}})(),{"chat":{"id":123,"type":"private"}})
+        assert not Telegram.allowed(type("Mock",(),{"cfg":{"chat_id":123}})(),{"chat":{"id":124,"type":"private"}})
+    assert "30 min" in estimate_eta({"status":"working","alive":True,
+                    "progress":{"pct":50,"at":2800},"created":1000},now=2800)
+    assert "superada" in estimate_eta({"status":"working","alive":True,
+                    "progress":{"pct":50,"at":2800},"created":1000},now=5000)
+    assert "No estimable" in estimate_eta({"status":"working","alive":True,
+                    "progress":{},"created":1000},now=2800)
+    print("SELFTEST OK: estado, avance, ETA, resultado, deduplicacion, control de chat")
+
+def main():
+    parser=argparse.ArgumentParser()
+    sub=parser.add_subparsers(dest="cmd",required=True)
+    for cmd in ["serve","status","selftest","test"]: sub.add_parser(cmd)
+    p=sub.add_parser("report")
+    p.add_argument("job");p.add_argument("pct",type=int);p.add_argument("phase")
+    p.add_argument("--state",choices=sorted(ALLOWED_STATES),default="working")
+    args=parser.parse_args()
+    if args.cmd=="serve": serve()
+    elif args.cmd=="status": print(format_status(scan()))
+    elif args.cmd=="selftest": selftest()
+    elif args.cmd=="test":
+        Telegram().send("✅ TRL Nexus Notifications operativo.\n\n/menu — Menú\n/status — Encargos y avance\n\n"+format_status(scan()))
+        print("Telegram: mensaje de prueba enviado")
+    else: report(args.job,args.pct,args.phase,args.state)
+if __name__=="__main__":
+    try: main()
+    except Exception as e:
+        print("TRL Notifications: "+type(e).__name__+" (sin datos sensibles)",file=sys.stderr)
+        sys.exit(1)

@@ -129,3 +129,16 @@ Ocho aptas, siete ON a las 05:00 Europe/Madrid y Control Red OFF posterior prese
 Sustitución/rollback originales expresamente V2; código/evidencias/snapshots preservados. No implementar V2. Respaldo integral, cifrado adicional, correo/log y agentes/nuevosadaptadores son propuestas anteriores pendientes de decisiones/contratos. Las observaciones históricas no sustituyen el estado actual. Aceptación humana independiente del cierre técnico.
 
 Publicación: construirMkDocs estricto, validar derivados, enlaces y bytes servidos en Nexus, puerto 8082; imágenes anteriores y rollback privado preparados. Solo recrear infra-replicant-docs y Backups Lab autorizados. No modificar otros servicios financieros, DNS/Cloudflare, OAuth ni datos privados.
+
+## 20/12/2026 · TRL Nexus Notifications
+
+- Servicio de usuario activo y habilitado en Nexus; comandos /menu y
+  /status, ETA orientativa a partir del avance real y avisos para revisión PM.
+- Código, unidad y fragmento de instrucciones versionados en scripts/trl-notify/;
+  las credenciales, etiquetas de encargos y estado permanecen privados.
+- Selftest interno correcto, Telegram confirmado por el propietario; manual
+  en docs/operacion/trl-nexus-notifications.md. Coordinación con Business Hub,
+  ADR-046, sin afectar a los hitos comerciales.
+- Gate documental: PR y CI por repositorio, autorización de merge y publicación,
+  y verificación independiente de ambas rutas. Sin intervenir en encargos
+  activos ni desplegar aplicaciones ajenas.
