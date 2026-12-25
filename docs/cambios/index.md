@@ -1,5 +1,7 @@
 # Change Log
 
+- [25/12/2026 · Cartera v2.4.0: fichas y buscador global](2026-12-25.md)
+
 - [13/12/2026 · Cartera v2.2.4: históricos desde el primer registro](2026-12-13.md)
 
 - [11/12/2026 · Arquitectura V2 y piloto TRL-VPN](2026-12-11.md)
