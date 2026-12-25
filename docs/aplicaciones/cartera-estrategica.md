@@ -1,6 +1,17 @@
 # Aplicación · Cartera Estratégica
 
-## Versión actual · v2.2.4 · histórico desde el primer registro
+## Versión actual · v2.4.0 · fichas, Indexa y buscador global
+
+Publicada en Nexus el 25/12/2026. Revisión funcional `2eeabecebc6068008c903f6afb4967651bca4a35` · [release v2.4.0](https://github.com/ratienza/cartera-estrategica/releases/tag/v2.4.0) · [PR #56](https://github.com/ratienza/cartera-estrategica/pull/56).
+
+- **Cartera actual:** buscador visible de compañías por nombre, ticker o ISIN acreditados y clase. Consolidado dinámico de posiciones abiertas; desglose por ETF/fondo, acción directa y cuenta gestionada.
+- **Fichas y exposición look-through:** peso y valor estimado, capital asignado y P&G asignada en EUR por producto, fecha y cobertura. Los componentes de Indexa explican su raíz, sin doble conteo. Las estimaciones por prorrateo de pesos vigentes no son coste histórico ni P&G contable real de las empresas; la variación de mercado se presenta por separado.
+- **Indexa 2.0:** API oficial, cuenta/fondos componentes y temporizador autónomo diario de usuario en Nexus. No se incorporan valores inventados si no existe composición o serie acreditada.
+- **Privacidad y recuperación:** Google OIDC y PIN conservados. Con la migración aditiva 0033 se conciliaron hechos financieros y consultas canónicas antes/después, 24 referencias acreditadas y replay idempotente. Backup consistente, restauración y ensayo de nueva imagen y rollback verificados. Los importes se ocultan por defecto y no se envían en tablas privadas.
+
+La cobertura depende de las publicaciones verificadas de cada gestora. No equivale al 100 % ni a una estimación exacta de rentabilidad individual. [Contrato funcional](https://github.com/ratienza/cartera-estrategica/blob/main/docs/46-fichas-exposicion.md) · [Change Log](../cambios/2026-12-25.md).
+
+## Evolución anterior · v2.2.4 · histórico desde el primer registro
 
 - **Resumen:** evolución de capital y P&G con filtros de año y mes; liquidez desde el primer movimiento efectivo (03/03/2025). Patrimonio distingue entre total verificable, subtotal con cobertura parcial y foto contable actual.
 - **Cartera actual:** coste de las posiciones abiertas, valor y P&G latente por activo, también si se vendió. Primera compra registrada el 30/04/2025.
@@ -39,7 +50,7 @@ Aplicación privada de análisis y seguimiento financiero desarrollada con Pytho
 - **Aplicación / LAN:** [Cartera Estratégica](http://192.168.18.220:8085/)
 - **Aplicación / Internet:** [Cartera Estratégica](https://cartera.thereplicantlab.com/)
 - **Entrada de navegación LAN:** [App Launch](http://192.168.18.220/) en el puerto canónico `80`.
-- **Repositorio:** [ratienza/cartera-estrategica](https://github.com/ratienza/cartera-estrategica) · [entrega v2.2.4](https://github.com/ratienza/cartera-estrategica/pull/46).
+- **Repositorio:** [ratienza/cartera-estrategica](https://github.com/ratienza/cartera-estrategica) · [entrega v2.4.0](https://github.com/ratienza/cartera-estrategica/pull/56).
 
 La URL pública se publica exclusivamente mediante el Tunnel existente y no convierte el bind LAN en una exposición directa a Internet. App Launch es una entrada de navegación y enlaza esta ficha.
 
@@ -53,7 +64,7 @@ La URL pública se publica exclusivamente mediante el Tunnel existente y no conv
 | Acceso LAN | `http://192.168.18.220:8085` · HTTP `200` validado |
 | Acceso público | `https://cartera.thereplicantlab.com` · HTTPS mediante Tunnel y Access |
 | Seguridad | Cloudflare Access → Google OIDC interno → PIN de seis cifras |
-| Release | `v2.2.4` · [PR #46](https://github.com/ratienza/cartera-estrategica/pull/46) |
+| Release | `v2.4.0` · [PR #56](https://github.com/ratienza/cartera-estrategica/pull/56) · `2eeabecebc60` |
 | Datos | Base real preservada; ningún dato financiero se publica aquí |
 
 Las bases, secretos, copias y exportaciones reales permanecen fuera de Git. No se publican rutas privadas, valores de configuración ni datos financieros.
@@ -91,7 +102,7 @@ CE-SEC-001 está implementado, desplegado y validado en el flujo manual real:
 
 La validación manual real confirma el orden **Cloudflare Access → Google OIDC interno → PIN → Cartera**. Las dos capas de Google son deliberadamente independientes: comparten proveedor de identidad, pero no comparten sesión de autorización de la aplicación.
 
-## Flujo de datos de Indexa vigente en v2.1.0
+## Flujo histórico de Indexa en v2.1.0
 
 ```mermaid
 flowchart LR
@@ -117,10 +128,10 @@ Está prohibido versionar bases SQLite, Excel, CSV, `.env`, credenciales, secret
 
 ## Pendientes
 
-No queda un pendiente bloqueante específico de publicación o autenticación de Cartera. La actualización autónoma de Indexa con la aplicación cerrada continúa fuera de alcance; las demás mejoras requieren un encargo posterior.
+No queda un pendiente bloqueante específico de publicación o autenticación de Cartera. La actualización autónoma de Indexa con la aplicación cerrada está habilitada mediante su temporizador de usuario. La cobertura completa de composiciones y series de todas las gestoras sigue dependiendo de publicaciones acreditadas; consultar los faltantes y fechas.
 
 Las actas de [12/09/2026](https://docs.thereplicantlab.com/cambios/2026-09-12/) y [RL-CE-DOC-001](https://docs.thereplicantlab.com/encargos/RL-CE-DOC-001/) son históricas; sus estados v1 y Google desactivado no describen v2.1.0.
 
 ## Revisión de vigencia · 31/10/2026
 
-Referencia vigente: **v2.1.1**, no v2.0.0. [HANDOFF](https://github.com/ratienza/cartera-estrategica/blob/main/HANDOFF.md) acredita identidad TRL publicada el 30/10, PR #35, funcional `4118db5`, cierre `0de5ec1`; conserva autenticación y reglas financieras. Logo con relieve posterior y candidato de P&G no tienen cierre acreditado aquí. No se repiten pruebas ni inspección de datos financieros.
+Referencia histórica a ese corte: **v2.1.1**. [HANDOFF](https://github.com/ratienza/cartera-estrategica/blob/main/HANDOFF.md) acredita identidad TRL publicada el 30/10, PR #35, funcional `4118db5`, cierre `0de5ec1`; conserva autenticación y reglas financieras. Logo con relieve posterior y candidato de P&G no tienen cierre acreditado aquí. No se repiten pruebas ni inspección de datos financieros.

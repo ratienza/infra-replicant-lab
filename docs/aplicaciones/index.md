@@ -102,9 +102,9 @@ Descubre e inventaría dispositivos de la red local. Ayuda a revisar direccionam
 <article class="app-card" markdown>
 ## Cartera Estratégica
 <p class="app-type">Análisis financiero</p>
-Gestiona y analiza una cartera personal de inversión. La v2.2.4 añade históricos desde el primer registro con cobertura explícita de valoración; se publica de forma privada mediante Cloudflare Access, Google OIDC interno y PIN de seis cifras. SQLite permanece privada en Nexus y la API oficial de Indexa alimenta exclusivamente su cuenta y sus diez fondos.
+Gestiona y analiza una cartera personal de inversión. La v2.4.0 añade fichas y buscador global con exposición estimada, capital y P&G asignada por producto, cobertura y fechas; conserva los históricos desde el primer registro, y se publica de forma privada mediante Cloudflare Access, Google OIDC interno y PIN de seis cifras. SQLite permanece privada en Nexus y la API oficial de Indexa alimenta exclusivamente su cuenta y sus diez fondos.
 
-<dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>Python, Streamlit, SQLite</dd><dt>Repositorio</dt><dd><code>ratienza/cartera-estrategica</code></dd><dt>Deploy</dt><dd>Docker Compose</dd><dt>Runtime</dt><dd>Nexus · <code>8085</code></dd><dt>Estado</dt><dd>v2.2.4 · históricos de cartera y cash</dd><dt>URL pública</dt><dd><a href="https://cartera.thereplicantlab.com/">Cartera protegida</a></dd></dl>
+<dl><dt>Herramienta</dt><dd>Codex</dd><dt>Stack</dt><dd>Python, Streamlit, SQLite</dd><dt>Repositorio</dt><dd><code>ratienza/cartera-estrategica</code></dd><dt>Deploy</dt><dd>Docker Compose</dd><dt>Runtime</dt><dd>Nexus · <code>8085</code></dd><dt>Estado</dt><dd>v2.4.0 · buscador y exposición por empresas</dd><dt>URL pública</dt><dd><a href="https://cartera.thereplicantlab.com/">Cartera protegida</a></dd></dl>
 
 <p class="app-accesses"><a href="../downloads/apps/cartera-estrategica.html">Ficha técnica</a> · <a href="https://cartera.thereplicantlab.com/">Acceso protegido</a> · <a href="http://192.168.18.220:8085/">Nexus LAN</a> · <a href="http://192.168.18.220/">App Launch</a></p>
 </article>
